@@ -129,18 +129,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!empty($warnedCategories)) {
             flash(
                 'warning',
-                'Note: ' . e($tech['full_name']) . ' still has unresolved tickets in removed skill(s): '
-                . e(implode(', ', $warnedCategories)) . '.'
+                'Note: ' . $tech['full_name'] . ' still has unresolved tickets in removed skill(s): '
+                . implode(', ', $warnedCategories) . '.'
             );
         }
 
-        flash('success', 'Skills updated for "' . e($tech['full_name']) . '".');
+        flash('success', 'Skills updated for "' . $tech['full_name'] . '".');
         redirect(BASE_URL . '/users/skills.php?id=' . $id);
     } catch (PDOException $e) {
         if ($pdo->inTransaction()) {
             $pdo->rollBack();
         }
-        flash('danger', 'Failed to update skills: ' . e($e->getMessage()));
+        flash('danger', 'Failed to update skills: ' . $e->getMessage());
         redirect(BASE_URL . '/users/skills.php?id=' . $id);
     }
 }
