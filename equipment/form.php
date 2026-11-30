@@ -162,7 +162,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $id,
                 ]);
 
-                flash('success', 'Equipment "' . e($brand . ' ' . $model) . '" (' . e($serialNumber) . ') was updated.');
+                flash('success', 'Equipment "' . $brand . ' ' . $model . '" (' . $serialNumber . ') was updated.');
                 redirect(BASE_URL . '/equipment/index.php');
             } else {
                 $stmt = db()->prepare(
@@ -179,15 +179,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $assignedUserId,
                 ]);
 
-                flash('success', 'Equipment "' . e($brand . ' ' . $model) . '" (' . e($serialNumber) . ') was added.');
+                flash('success', 'Equipment "' . $brand . ' ' . $model . '" (' . $serialNumber . ') was added.');
                 redirect(BASE_URL . '/equipment/index.php');
             }
         } catch (PDOException $e) {
             // BR13: Catch duplicate serial_number
             if ($e->getCode() === '23000' || (isset($e->errorInfo[1]) && $e->errorInfo[1] === 1062)) {
-                $errors[] = 'The serial number "' . e($serialNumber) . '" is already registered. Each piece of equipment must have a unique serial number.';
+                $errors[] = 'The serial number "' . $serialNumber . '" is already registered. Each piece of equipment must have a unique serial number.';
             } else {
-                $errors[] = 'An unexpected database error occurred: ' . e($e->getMessage());
+                $errors[] = 'An unexpected database error occurred: ' . $e->getMessage();
             }
         }
     }
@@ -211,7 +211,7 @@ require __DIR__ . '/../includes/header.php';
                 <div class="fw-semibold mb-1"><i class="bi bi-exclamation-triangle-fill"></i> Please correct the following errors:</div>
                 <ul class="mb-0 ps-3">
                     <?php foreach ($errors as $err): ?>
-                        <li><?= $err ?></li>
+                        <li><?= e($err) ?></li>
                     <?php endforeach; ?>
                 </ul>
             </div>
