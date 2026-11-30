@@ -96,6 +96,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'Password must be at least 6 characters long.';
     }
 
+    // Rule: Admin cannot demote their own role (prevents self-lockout)
+    if ($isEdit && $id === (int)current_user()['user_id'] && $role !== 'Admin') {
+        $errors[] = 'You cannot change your own Admin role.';
+    }
+
     // Rule: Changing a Technician to another role while having unresolved tickets
     if ($isEdit && $existing['role'] === 'Technician' && $role !== 'Technician') {
         $ticketCheckStmt = db()->prepare("SELECT COUNT(*) FROM tickets WHERE assigned_to = ? AND status IN ('Open', 'In Progress')");
@@ -120,14 +125,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $stmt->execute([$fullName, $username, $email, $departmentId, $role, $id]);
                 }
 
-                flash('success', 'User "' . e($fullName) . '" was updated successfully.');
+                // Keep session display name in sync if editing own profile
+                if ($id === (int)current_user()['user_id']) {
+                    $_SESSION['user']['full_name'] = $fullName;
+                }
+
+                flash('success', 'User "' . $fullName . '" was updated successfully.');
                 redirect(BASE_URL . '/users/index.php');
             } else {
                 $passwordHash = password_hash($password, PASSWORD_DEFAULT);
                 $stmt = db()->prepare('INSERT INTO users (full_name, username, email, department_id, role, password_hash, is_active) VALUES (?, ?, ?, ?, ?, ?, 1)');
                 $stmt->execute([$fullName, $username, $email, $departmentId, $role, $passwordHash]);
 
-                flash('success', 'User "' . e($fullName) . '" was created successfully.');
+                flash('success', 'User "' . $fullName . '" was created successfully.');
                 redirect(BASE_URL . '/users/index.php');
             }
         } catch (PDOException $e) {
@@ -135,14 +145,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($e->getCode() === '23000' || (isset($e->errorInfo[1]) && $e->errorInfo[1] === 1062)) {
                 $msg = $e->getMessage();
                 if (stripos($msg, 'uq_users_username') !== false || stripos($msg, 'username') !== false) {
-                    $errors[] = 'The username "' . e($username) . '" is already taken. Please choose another.';
+                    $errors[] = 'The username "' . $username . '" is already taken. Please choose another.';
                 } elseif (stripos($msg, 'uq_users_email') !== false || stripos($msg, 'email') !== false) {
-                    $errors[] = 'The email "' . e($email) . '" is already registered. Please choose another.';
+                    $errors[] = 'The email "' . $email . '" is already registered. Please choose another.';
                 } else {
                     $errors[] = 'A user with this username or email already exists.';
                 }
             } else {
-                $errors[] = 'An unexpected database error occurred: ' . e($e->getMessage());
+                $errors[] = 'An unexpected database error occurred: ' . $e->getMessage();
             }
         }
     }
@@ -166,7 +176,7 @@ require __DIR__ . '/../includes/header.php';
                 <div class="fw-semibold mb-1"><i class="bi bi-exclamation-triangle-fill"></i> Please correct the following errors:</div>
                 <ul class="mb-0 ps-3">
                     <?php foreach ($errors as $err): ?>
-                        <li><?= $err ?></li>
+                        <li><?= e($err) ?></li>
                     <?php endforeach; ?>
                 </ul>
             </div>
