@@ -11,8 +11,8 @@ return [
     'host'     => '127.0.0.1',
     'port'     => 3306,
     'database' => 'it_helpdesk',
-    'username' => 'root',
-    'password' => '',          // XAMPP default root password is empty
+    'username' => 'root',              // Dev default; after running database/04_security.sql, switch to:
+    'password' => '',                  // 'username' => 'helpdesk_app', 'password' => 'helpdesk_dev_pass'
     'charset'  => 'utf8mb4',
 ];
 
