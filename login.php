@@ -1,13 +1,9 @@
 <?php
 /**
  * login.php — login form
- * OWNER: Lauren (page design) · Harold (login logic in includes/auth.php)
- *
- * GET  : show form
- * POST : verify_csrf(), attempt_login($username, $password)
- *        success -> redirect to dashboard.php
- *        failure -> flash('danger', 'Invalid username or password.')  (same message for wrong user / wrong pw / inactive)
+ * OWNER: Lauren (page design) · Harold (login logic)
  */
+
 require_once __DIR__ . '/includes/auth.php';
 
 if (is_logged_in()) {
@@ -16,9 +12,11 @@ if (is_logged_in()) {
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verify_csrf();
+
     if (attempt_login(trim($_POST['username'] ?? ''), $_POST['password'] ?? '')) {
         redirect(BASE_URL . '/dashboard.php');
     }
+
     flash('danger', 'Invalid username or password.');
     redirect(BASE_URL . '/login.php');
 }
@@ -27,29 +25,166 @@ $pageTitle = 'Login';
 require __DIR__ . '/includes/header.php';
 ?>
 
-<!-- ===== LOGIN CARD (Bootstrap card, centered) ===== -->
-<div class="row justify-content-center">
-    <div class="col-md-5 col-lg-4">
-        <div class="card shadow-sm">
-            <div class="card-body p-4">
-                <h1 class="h4 mb-3 text-center">IT Helpdesk Login</h1>
+<!-- ===== RESPONSIVE IT HELPDESK LOGIN ===== -->
+
+<div class="login-page">
+
+    <div class="login-card row g-0">
+
+        <!-- LEFT PANEL: LOGO AND SYSTEM NAME -->
+        <div class="col-12 col-md-5 login-brand">
+
+            <div class="login-brand-content">
+
+                <img
+                    src="<?= BASE_URL ?>/assets/images/logo.png"
+                    alt="IT Helpdesk Logo"
+                    class="login-logo"
+                >
+
+                <h2 class="login-brand-title">
+                    IT HELPDESK
+                </h2>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT PANEL: LOGIN FORM -->
+        <div class="col-12 col-md-7 login-form-panel">
+
+            <div class="login-content">
+
+                <p class="login-subtitle">
+                    Sign in to access the IT Helpdesk System.
+                </p>
 
                 <form method="post">
+
                     <?= csrf_field() ?>
-                    <div class="mb-3">
-                        <label class="form-label" for="username">Username</label>
-                        <input class="form-control" id="username" name="username" required autofocus>
+
+                    <!-- USERNAME -->
+                    <div class="mb-4">
+
+                        <label for="username" class="login-label">
+                            Username
+                        </label>
+
+                        <input
+                            type="text"
+                            class="form-control login-input"
+                            id="username"
+                            name="username"
+                            placeholder="Enter your username"
+                            autocomplete="username"
+                            required
+                            autofocus
+                        >
+
                     </div>
+
+                    <!-- PASSWORD -->
                     <div class="mb-3">
-                        <label class="form-label" for="password">Password</label>
-                        <input class="form-control" id="password" name="password" type="password" required>
+
+                        <label for="password" class="login-label">
+                            Password
+                        </label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                class="form-control login-input"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                id="togglePassword"
+                                aria-label="Show password"
+                                title="Show password"
+                            >
+                                <i class="bi bi-eye" id="togglePasswordIcon"></i>
+                            </button>
+
+                        </div>
+
                     </div>
-                    <button class="btn btn-primary w-100" type="submit">Sign in</button>
-                    <!-- TODO(Auth): polish (logo, "show password", etc.) -->
+
+                    <!-- FORGOT PASSWORD -->
+                    <div class="forgot-password-container">
+
+                        <a
+                            href="<?= BASE_URL ?>/forgot-password.php"
+                            class="forgot-password-link"
+                        >
+                            Forgot Password?
+                        </a>
+
+                    </div>
+
+                    <!-- SIGN IN BUTTON -->
+                    <div class="login-button-container">
+
+                        <button
+                            type="submit"
+                            class="btn login-button"
+                        >
+                            Sign In
+                        </button>
+
+                    </div>
+
                 </form>
+
             </div>
+
         </div>
+
     </div>
+
 </div>
+
+<!-- SHOW / HIDE PASSWORD SCRIPT -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const passwordInput = document.getElementById('password');
+    const toggleButton = document.getElementById('togglePassword');
+    const toggleIcon = document.getElementById('togglePasswordIcon');
+
+    toggleButton.addEventListener('click', function () {
+
+        if (passwordInput.type === 'password') {
+
+            passwordInput.type = 'text';
+
+            toggleIcon.classList.remove('bi-eye');
+            toggleIcon.classList.add('bi-eye-slash');
+
+            toggleButton.setAttribute('aria-label', 'Hide password');
+            toggleButton.setAttribute('title', 'Hide password');
+
+        } else {
+
+            passwordInput.type = 'password';
+
+            toggleIcon.classList.remove('bi-eye-slash');
+            toggleIcon.classList.add('bi-eye');
+
+            toggleButton.setAttribute('aria-label', 'Show password');
+            toggleButton.setAttribute('title', 'Show password');
+
+        }
+
+    });
+
+});
+</script>
 
 <?php require __DIR__ . '/includes/footer.php'; ?>

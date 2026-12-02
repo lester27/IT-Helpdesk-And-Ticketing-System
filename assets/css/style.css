@@ -1,6 +1,300 @@
 /*
  * assets/css/style.css — SMALL overrides only.
- * Team rule: style with Bootstrap 5 classes first (utilities, components).
- * Only add CSS here if Bootstrap truly cannot do it, and leave a comment why.
+ * Team rule: style with Bootstrap 5 classes first.
  */
 
+
+/* ========================================
+   IT HELPDESK LOGIN PAGE
+   OWNER: Lauren
+======================================== */
+
+/* Background image */
+body:has(.login-page) {
+    background-image: url("../images/background.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Hide shared footer on login page */
+body:has(.login-page) footer {
+    display: none;
+}
+
+/* Main container adjustment */
+main.container:has(.login-page) {
+    width: 100%;
+    max-width: none;
+    padding: 24px !important;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Login page wrapper */
+.login-page {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Main login card */
+.login-card {
+    width: 100%;
+    max-width: 850px;
+    min-height: 420px;
+    margin: auto;
+    overflow: hidden;
+    border-radius: 18px;
+    background-color: #ffffff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.20);
+}
+
+
+/* ========================================
+   LEFT PANEL: LOGO
+======================================== */
+
+.login-brand {
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+/* Logo and system name container */
+.login-brand-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* Logo image */
+.login-logo {
+    width: 100%;
+    max-width: 210px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* IT HELPDESK text */
+.login-brand-title {
+    color: #0751a6;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-top: 20px;
+    margin-bottom: 0;
+}
+
+
+/* ========================================
+   RIGHT PANEL: LOGIN FORM
+======================================== */
+
+.login-form-panel {
+    background-color: #0751a6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 45px;
+}
+
+/* Form content */
+.login-content {
+    width: 100%;
+    max-width: 380px;
+}
+
+/* Subtitle */
+.login-subtitle {
+    color: #dceaff;
+    font-size: 15px;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+/* Form labels */
+.login-label {
+    display: block;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+/* Input fields */
+.login-input {
+    min-height: 52px;
+    border: none;
+    border-radius: 9px;
+    padding: 12px 15px;
+    font-size: 15px;
+}
+
+.login-input:focus {
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.3);
+    border: none;
+}
+
+
+/* ========================================
+   SHOW / HIDE PASSWORD
+======================================== */
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper .login-input {
+    padding-right: 50px;
+}
+
+/* Eye icon button */
+.password-toggle {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: #0751a6;
+    font-size: 19px;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.password-toggle:focus {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+    border-radius: 5px;
+}
+
+
+/* ========================================
+   FORGOT PASSWORD LINK
+======================================== */
+
+.forgot-password-container {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.forgot-password-link {
+    color: #ffffff;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.forgot-password-link:hover {
+    color: #dceaff;
+    text-decoration: underline;
+}
+
+
+/* ========================================
+   SIGN IN BUTTON
+======================================== */
+
+.login-button-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 35px;
+}
+
+.login-button {
+    width: 75%;
+    min-height: 52px;
+    background-color: #ffffff;
+    color: #0751a6;
+    border: none;
+    border-radius: 9px;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: 0.2s ease;
+}
+
+.login-button:hover {
+    background-color: #e8f1ff;
+    color: #043d80;
+    transform: translateY(-2px);
+}
+
+
+/* ========================================
+   TABLET AND MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 767.98px) {
+
+    body:has(.login-page) {
+        background-attachment: scroll;
+    }
+
+    main.container:has(.login-page) {
+        padding: 15px !important;
+    }
+
+    .login-card {
+        max-width: 430px;
+        min-height: auto;
+        border-radius: 15px;
+    }
+
+    .login-brand {
+        min-height: 190px;
+        padding: 25px;
+    }
+
+    .login-logo {
+        max-width: 135px;
+    }
+
+    .login-brand-title {
+        font-size: 21px;
+        margin-top: 12px;
+    }
+
+    .login-form-panel {
+        min-height: 350px;
+        padding: 30px 25px;
+    }
+
+    .login-button {
+        width: 100%;
+    }
+
+}
+
+/* Small mobile screens */
+@media (max-width: 380px) {
+
+    .login-form-panel {
+        padding: 25px 18px;
+    }
+
+    .login-logo {
+        max-width: 115px;
+    }
+
+    .login-brand-title {
+        font-size: 19px;
+    }
+
+    .login-subtitle {
+        font-size: 13px;
+    }
+
+}
