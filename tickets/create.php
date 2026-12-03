@@ -1,4 +1,3 @@
-
 <?php
 /**
  * tickets/create.php — report a new problem
@@ -6,7 +5,7 @@
  */
 
 require_once __DIR__ . '/../includes/auth.php';
-require_login();
+require_role(['Employee']);
 
 $me = current_user();
 $userId = (int)$me['user_id'];
@@ -140,8 +139,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $pageTitle = 'New Ticket';
 require __DIR__ . '/../includes/header.php';
 ?>
-
-<div class="container py-4">
 
     <!-- Page Heading -->
     <div class="mb-4">
@@ -341,7 +338,5 @@ require __DIR__ . '/../includes/header.php';
             </form>
         </div>
     </div>
-
-</div>
 
 <?php require __DIR__ . '/../includes/footer.php'; ?>

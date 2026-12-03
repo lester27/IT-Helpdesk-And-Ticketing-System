@@ -33,6 +33,13 @@ main.container:has(.login-page) {
     flex-direction: column;
 }
 
+/* Keep flash alerts aligned with the login card */
+main.container:has(.login-page) > .alert {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto 1rem;
+}
+
 /* Login page wrapper */
 .login-page {
     width: 100%;
@@ -180,7 +187,7 @@ main.container:has(.login-page) {
 
 
 /* ========================================
-   FORGOT PASSWORD LINK
+   FORGOT PASSWORD NOTE
 ======================================== */
 
 .forgot-password-container {
@@ -190,15 +197,9 @@ main.container:has(.login-page) {
     margin-bottom: 20px;
 }
 
-.forgot-password-link {
-    color: #ffffff;
-    font-size: 13px;
-    text-decoration: none;
-}
-
-.forgot-password-link:hover {
+.forgot-password-note {
     color: #dceaff;
-    text-decoration: underline;
+    font-size: 13px;
 }
 
 
