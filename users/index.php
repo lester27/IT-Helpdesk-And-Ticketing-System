@@ -43,7 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
     $updateStmt->execute([$newStatus, $targetUserId]);
 
     $statusLabel = $newStatus ? 'activated' : 'deactivated';
-    flash('success', 'User "' . e($targetUser['full_name']) . '" has been ' . $statusLabel . '.');
+    flash('success', 'User "' . $targetUser['full_name'] . '" has been ' . $statusLabel . '.');
     redirect(BASE_URL . '/users/index.php');
 }
 
@@ -187,7 +187,7 @@ require __DIR__ . '/../includes/header.php';
                             <td class="small text-muted"><?= date('M j, Y', strtotime($user['created_at'])) ?></td>
                             <td class="text-end">
                                 <div class="dropdown">
-                                    <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="User actions">
+                                    <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" title="User actions">
                                         <i class="bi bi-three-dots-vertical"></i>
                                     </button>
                                     <ul class="dropdown-menu dropdown-menu-end shadow-sm">

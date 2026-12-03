@@ -63,15 +63,15 @@ Some pages are shared. The pairs below work together:
 - [x] `attempt_login()` + basic login is already done. **Review it** and check that inactive `tech.old` cannot log in (BR4)
 
 **Week 2**
-- [ ] `users/index.php`: list + filters (role, department, active), activate/deactivate toggle via POST, never delete (BR4), can't deactivate yourself
-- [ ] `users/form.php`: create/edit, `password_hash()`, blank password on edit keeps the old one, friendly errors for duplicate username/email (BR1–BR3)
+- [x] `users/index.php`: list + filters (role, department, active), activate/deactivate toggle via POST, never delete (BR4), can't deactivate yourself
+- [x] `users/form.php`: create/edit, `password_hash()`, blank password on edit keeps the old one, friendly errors for duplicate username/email (BR1–BR3)
 
 **Week 3**
-- [ ] `users/skills.php`: checkbox editor for `technician_skills`, saved in a transaction
-- [ ] `equipment/form.php`: create/edit, unique serial error (BR13), holder ↔ status consistency (BR14), retired equipment can't have a holder (BR19)
+- [x] `users/skills.php`: checkbox editor for `technician_skills`, saved in a transaction
+- [x] `equipment/form.php`: create/edit, unique serial error (BR13), holder ↔ status consistency (BR14), retired equipment can't have a holder (BR19)
 
 **Week 4**
-- [ ] Test the user, skills and equipment rules from [PAGES.md](PAGES.md)
+- [x] Test the user, skills and equipment rules from [PAGES.md](PAGES.md)
 
 ## Miguel: Equipment Pages, Departments & Site Layout
 **Week 1**
