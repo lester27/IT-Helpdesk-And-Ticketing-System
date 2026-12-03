@@ -969,3 +969,164 @@ main.container:has(.login-page) {
         width: 100%;
     }
 }
+
+
+
+/* ========================================
+   NAVBAR CONSISTENCY
+======================================== */
+
+.navbar {
+    background-color: #0751a6 !important;
+    padding: 12px 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.navbar .navbar-brand {
+    color: #ffffff !important;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.navbar .navbar-logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    margin-right: 10px;
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+}
+
+.navbar .navbar-nav {
+    gap: 5px;
+}
+
+.navbar .nav-link {
+    color: rgba(255, 255, 255, 0.85) !important;
+    font-weight: 500;
+    padding: 8px 12px !important;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.navbar .nav-link:hover {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.13);
+}
+
+.navbar .nav-link.active {
+    color: #0751a6 !important;
+    background-color: #ffffff;
+    font-weight: 700;
+}
+
+.navbar .badge {
+    background-color: #ffffff !important;
+    color: #0751a6 !important;
+    font-weight: 600;
+    margin-left: 5px;
+}
+
+.navbar .btn-outline-light {
+    border-radius: 6px;
+    font-weight: 600;
+    padding: 6px 14px;
+}
+
+.navbar .btn-outline-light:hover {
+    background-color: #ffffff;
+    color: #0751a6;
+}
+
+.navbar .navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.navbar .navbar-toggler:focus {
+    box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.2);
+}
+
+/* Desktop user information */
+.navbar-user-section {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.navbar-user-info {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #ffffff;
+}
+
+.navbar-user-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.navbar-user-role {
+    background-color: #ffffff !important;
+    color: #0751a6 !important;
+}
+
+.navbar-logout {
+    white-space: nowrap;
+}
+
+/* Mobile username */
+.navbar-mobile-user {
+    display: none;
+}
+
+/* Mobile layout */
+@media (max-width: 991.98px) {
+
+    .navbar .container {
+        position: relative;
+    }
+
+    .navbar-mobile-user {
+        display: block;
+        margin-left: auto;
+        margin-right: 14px;
+        color: #ffffff;
+        font-size: 0.9rem;
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 35%;
+    }
+
+    .navbar .navbar-nav {
+        gap: 2px;
+        padding-top: 12px;
+    }
+
+    .navbar-user-section {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 14px 0 8px;
+        margin-top: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    /* Username is already visible in the mobile header */
+    .navbar-user-name {
+        display: none;
+    }
+
+    .navbar-user-role {
+        display: inline-block;
+    }
+
+    .navbar-logout {
+        display: inline-block;
+        margin-bottom: 8px;
+    }
+}
