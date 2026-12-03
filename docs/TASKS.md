@@ -45,14 +45,14 @@ Some pages are shared. The pairs below work together:
 - [x] Test view `v_ticket_sla`: confirm seed data shows On Track / At Risk / Breached / Met
 
 **Week 2**
-- [ ] Test every constraint (bad role, duplicate serial, deleting a referenced user, …) and record the results with screenshots for the paper
-- [ ] Verify R1–R5 in `03_reports.sql`
-- [ ] `reports/index.php`: write the PHP that runs R2–R5 into `$sla`, `$workload`, `$recurring`, `$slow` (hand off to Lauren)
+- [x] Test every constraint (bad role, duplicate serial, deleting a referenced user, …) and record the results with screenshots for the paper
+- [x] Verify R1–R5 in `03_reports.sql`
+- [x] `reports/index.php`: write the PHP that runs R2–R5 into `$sla`, `$workload`, `$recurring`, `$slow` (hand off to Lauren)
 
 **Week 3**
-- [ ] `dashboard.php`: write the data-loading PHP for each role (counts, my tickets, workload, recurring alert) (hand off to Lauren)
-- [ ] `database/04_security.sql`: application MySQL user with only SELECT / INSERT / UPDATE (no DELETE / DROP)
-- [ ] Backup and restore guide using `mysqldump` (`docs/BACKUP.md`)
+- [x] `dashboard.php`: write the data-loading PHP for each role (counts, my tickets, workload, recurring alert) (hand off to Lauren)
+- [x] `database/04_security.sql`: application MySQL user with only SELECT / INSERT / UPDATE (no DELETE / DROP)
+- [x] Backup and restore guide using `mysqldump` (`docs/BACKUP.md`)
 
 **Week 4**
 - [ ] Fix the database sections of the paper (see [PAPER-FIXES.md](PAPER-FIXES.md))

@@ -39,11 +39,13 @@ The database enforces data rules (keys, constraints, a due-date **trigger**, and
 3. Create the database. In phpMyAdmin (http://localhost/phpmyadmin) → **Import**, run in order:
    1. `database/01_schema.sql` — creates `it_helpdesk`, tables, trigger, view
    2. `database/02_seed.sql` — sample data
+   3. *(Optional)* `database/04_security.sql` — creates least-privilege `helpdesk_app` MySQL user
 
    Or from the command line:
    ```bash
    C:\xampp\mysql\bin\mysql -u root < database/01_schema.sql
    C:\xampp\mysql\bin\mysql -u root < database/02_seed.sql
+   C:\xampp\mysql\bin\mysql -u root < database/04_security.sql
    ```
 4. Copy `config/db.example.php` to `config/db.php` and edit if your MySQL password isn't empty.
 5. Open http://localhost/IT-Helpdesk-DBA-Final-Project
@@ -77,8 +79,8 @@ The database enforces data rules (keys, constraints, a due-date **trigger**, and
 ├── includes/              db.php, auth.php, helpers.php, header/navbar/footer
 ├── config/                db.example.php (copy to db.php — gitignored)
 ├── assets/                css/style.css, js/app.js
-├── database/              01_schema.sql, 02_seed.sql, 03_reports.sql
-└── docs/                  Paper, ERD, roadmap, tasks
+├── database/              01_schema.sql, 02_seed.sql, 03_reports.sql, 04_security.sql
+└── docs/                  Paper, ERD, roadmap, tasks, backup guide
 ```
 
 ## Documentation
@@ -92,6 +94,7 @@ The database enforces data rules (keys, constraints, a due-date **trigger**, and
 | [docs/GIT-GUIDE.md](docs/GIT-GUIDE.md) | **Read first:** branches, commits, pull requests, conflicts |
 | [docs/PAGES.md](docs/PAGES.md) | Every page, who can access it, which rules it enforces |
 | [docs/PAPER-FIXES.md](docs/PAPER-FIXES.md) | Inconsistencies found in the paper to fix |
+| [docs/BACKUP.md](docs/BACKUP.md) | `mysqldump` backup and restore guide (XAMPP) |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Git workflow and coding conventions |
 
 ## Business rules quick reference
