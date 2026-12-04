@@ -116,15 +116,12 @@ require __DIR__ . '/includes/header.php';
 
                     </div>
 
-                    <!-- FORGOT PASSWORD -->
+                    <!-- FORGOT PASSWORD NOTE -->
                     <div class="forgot-password-container">
 
-                        <a
-                            href="<?= BASE_URL ?>/forgot-password.php"
-                            class="forgot-password-link"
-                        >
-                            Forgot Password?
-                        </a>
+                        <span class="forgot-password-note">
+                            Forgot your password? Contact your IT Admin.
+                        </span>
 
                     </div>
 
