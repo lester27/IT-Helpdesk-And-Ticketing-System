@@ -64,6 +64,8 @@ $pageTitle = 'Equipment';
 require __DIR__ . '/../includes/header.php';
 ?>
 
+<div class="equipment-page">
+
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h1 class="h3 mb-0">Equipment</h1>
     <?php if (has_role('Admin')): ?>
@@ -152,6 +154,8 @@ require __DIR__ . '/../includes/header.php';
             </tbody>
         </table>
     </div>
+</div>
+
 </div>
 
 <?php require __DIR__ . '/../includes/footer.php'; ?>

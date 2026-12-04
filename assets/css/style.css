@@ -299,3 +299,835 @@ main.container:has(.login-page) > .alert {
     }
 
 }
+
+/* ========================================
+   DASHBOARD DESIGN
+   OWNER: Lauren
+======================================== */
+
+.dashboard-page {
+    padding-bottom: 30px;
+}
+
+/* Dashboard welcome heading */
+.dashboard-page h1 {
+    color: #0751a6;
+    font-weight: 700;
+}
+
+/* Dashboard cards */
+.dashboard-page .card {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-page .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.11) !important;
+}
+
+/* Card content */
+.dashboard-page .card-body {
+    padding: 22px;
+}
+
+.dashboard-page .card-body h2 {
+    color: #0751a6;
+    font-size: 2rem;
+}
+
+/* Card headers */
+.dashboard-page .card-header {
+    background-color: #ffffff !important;
+    border-bottom: 1px solid #e8edf3;
+    padding: 18px 22px !important;
+}
+
+.dashboard-page .card-header h5 {
+    color: #0751a6;
+    font-weight: 700;
+}
+
+/* Table headers */
+.dashboard-page .table thead th {
+    background-color: #0751a6 !important;
+    color: #ffffff !important;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 14px 12px;
+    border: none;
+    white-space: nowrap;
+}
+
+/* Table body */
+.dashboard-page .table tbody td {
+    padding: 14px 12px;
+    font-size: 0.9rem;
+    vertical-align: middle;
+}
+
+.dashboard-page .table tbody tr:hover {
+    background-color: #f0f6ff;
+}
+
+/* Ticket links */
+.dashboard-page .table a {
+    color: #0751a6;
+}
+
+.dashboard-page .table a:hover {
+    color: #043b7a;
+}
+
+/* Primary buttons */
+.dashboard-page .btn-primary {
+    background-color: #0751a6;
+    border-color: #0751a6;
+    border-radius: 7px;
+    font-weight: 600;
+}
+
+.dashboard-page .btn-primary:hover {
+    background-color: #043b7a;
+    border-color: #043b7a;
+}
+
+/* Outline buttons */
+.dashboard-page .btn-outline-primary {
+    color: #0751a6;
+    border-color: #0751a6;
+    border-radius: 7px;
+    font-weight: 600;
+}
+
+.dashboard-page .btn-outline-primary:hover {
+    background-color: #0751a6;
+    border-color: #0751a6;
+    color: #ffffff;
+}
+
+/* Dashboard icons */
+.dashboard-page .card-body > .d-flex i {
+    opacity: 0.85;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .dashboard-page .card-body {
+        padding: 16px;
+    }
+
+    .dashboard-page .table {
+        font-size: 0.85rem;
+    }
+}
+
+/* ========================================
+   TICKETS PAGE DESIGN
+======================================== */
+
+.tickets-page h1 {
+    color: #0751a6;
+    font-weight: 700;
+}
+
+.tickets-page form.row {
+    background: #ffffff;
+    border: 1px solid #e1e8f0;
+    border-radius: 12px;
+    padding: 18px;
+    margin: 0 0 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.tickets-page .form-control,
+.tickets-page .form-select {
+    border-radius: 8px;
+    min-height: 40px;
+}
+
+.tickets-page .nav-tabs {
+    border-bottom: 1px solid #dee2e6;
+}
+
+.tickets-page .nav-tabs .nav-link {
+    color: #0751a6;
+    border-radius: 8px 8px 0 0;
+}
+
+.tickets-page .nav-tabs .nav-link.active {
+    color: #0751a6;
+    font-weight: 700;
+}
+
+.tickets-page .table {
+    background: #ffffff;
+    border: 1px solid #e1e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.tickets-page .table thead th {
+    background: #0751a6;
+    color: #ffffff;
+    padding: 13px 12px;
+    white-space: nowrap;
+}
+
+.tickets-page .table tbody td {
+    padding: 12px;
+    vertical-align: middle;
+}
+
+.tickets-page .table tbody tr:hover {
+    background-color: #edf4fc;
+}
+
+.tickets-page .table a {
+    color: #0751a6;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.tickets-page .table a:hover {
+    text-decoration: underline;
+}
+
+.tickets-page .btn-outline-primary {
+    color: #0751a6;
+    border-color: #0751a6;
+}
+
+.tickets-page .btn-outline-primary:hover {
+    color: #ffffff;
+    background: #0751a6;
+}
+
+@media (max-width: 768px) {
+    .tickets-page .table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+/* ========================================
+   EQUIPMENT PAGE DESIGN
+======================================== */
+
+.equipment-page h1 {
+    color: #0751a6;
+    font-weight: 700;
+}
+
+/* Filter Panel */
+.equipment-page form.card {
+    border: 1px solid #e1e8f0;
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    background: #ffffff;
+}
+
+.equipment-page .form-label {
+    font-weight: 600;
+    color: #344054;
+}
+
+.equipment-page .form-select {
+    border-radius: 8px;
+    min-height: 40px;
+}
+
+.equipment-page .form-check-input:checked {
+    background-color: #0751a6;
+    border-color: #0751a6;
+}
+
+/* Equipment Table */
+.equipment-page .card {
+    border: 1px solid #e1e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.equipment-page .table {
+    margin-bottom: 0;
+}
+
+.equipment-page .table thead th {
+    background-color: #0751a6;
+    color: #ffffff;
+    padding: 14px 12px;
+    white-space: nowrap;
+    font-weight: 600;
+    border-color: #0751a6;
+}
+
+.equipment-page .table tbody td {
+    padding: 13px 12px;
+    vertical-align: middle;
+}
+
+.equipment-page .table tbody tr:hover {
+    background-color: #edf4fc;
+}
+
+.equipment-page .table a:not(.btn) {
+    color: #0751a6;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.equipment-page .table a:not(.btn):hover {
+    text-decoration: underline;
+}
+
+/* Buttons */
+.equipment-page .btn-primary {
+    background-color: #0751a6;
+    border-color: #0751a6;
+}
+
+.equipment-page .btn-primary:hover {
+    background-color: #063f82;
+    border-color: #063f82;
+}
+
+.equipment-page .btn-outline-primary {
+    color: #0751a6;
+    border-color: #0751a6;
+}
+
+.equipment-page .btn-outline-primary:hover {
+    background-color: #0751a6;
+    color: #ffffff;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .equipment-page .table-responsive {
+        overflow-x: auto;
+    }
+}
+
+.equipment-page .table tbody tr.table-danger > * {
+    background-color: #fff1f0;
+    color: #6c757d;
+}
+
+.equipment-page .table tbody tr.table-danger > * {
+    background-color: #fff1f0;
+    color: #6c757d;
+}
+
+/* ========================================
+   USERS PAGE DESIGN
+======================================== */
+
+.users-page h1 {
+    color: #0751a6;
+    font-weight: 700;
+}
+
+/* Filter Card */
+.users-page > .card {
+    border: 1px solid #e1e8f0;
+    border-radius: 12px;
+    overflow: visible;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+}
+
+.users-page .card-body {
+    padding: 20px;
+}
+
+.users-page .form-label {
+    font-weight: 600;
+    color: #344054;
+}
+
+.users-page .form-select {
+    border-radius: 8px;
+    min-height: 38px;
+}
+
+/* Users Table */
+.users-page .table thead th {
+    background-color: #0751a6;
+    color: #ffffff;
+    padding: 14px 12px;
+    white-space: nowrap;
+    font-weight: 600;
+    border-color: #0751a6;
+}
+
+.users-page .table tbody td {
+    padding: 13px 12px;
+    vertical-align: middle;
+}
+
+.users-page .table tbody tr:hover {
+    background-color: #edf4fc;
+}
+
+/* Buttons */
+.users-page .btn-primary {
+    background-color: #0751a6;
+    border-color: #0751a6;
+}
+
+.users-page .btn-primary:hover {
+    background-color: #063f82;
+    border-color: #063f82;
+}
+
+.users-page .btn-secondary {
+    background-color: #0751a6;
+    border-color: #0751a6;
+}
+
+.users-page .btn-secondary:hover {
+    background-color: #063f82;
+    border-color: #063f82;
+}
+
+/* Dropdown */
+.users-page .dropdown-menu {
+    border: 1px solid #e1e8f0;
+    border-radius: 10px;
+    padding: 6px;
+}
+
+.users-page .dropdown-item {
+    border-radius: 6px;
+    padding: 9px 12px;
+}
+
+.users-page .dropdown-item:hover {
+    background-color: #edf4fc;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .users-page .table-responsive {
+        overflow-x: auto;
+    }
+}
+
+/* ========================================
+   DEPARTMENTS PAGE
+   Blue and White Theme
+======================================== */
+
+.departments-page {
+    padding-bottom: 30px;
+}
+
+/* Page heading */
+.departments-page h1 {
+    color: #0751a6;
+    font-weight: 700;
+    margin-bottom: 24px !important;
+}
+
+/* Add Department Card */
+.departments-page > form.card {
+    border: 1px solid #e5eaf1;
+    border-radius: 12px;
+    padding: 22px;
+    background: #ffffff;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.departments-page .form-label {
+    color: #263445;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.departments-page .form-control {
+    border: 1px solid #d6deea;
+    border-radius: 7px;
+    padding: 9px 12px;
+}
+
+.departments-page .form-control:focus {
+    border-color: #0751a6;
+    box-shadow: 0 0 0 0.2rem rgba(7, 81, 166, 0.12);
+}
+
+/* Add Button */
+.departments-page .btn-primary {
+    background-color: #0751a6;
+    border-color: #0751a6;
+    font-weight: 600;
+}
+
+.departments-page .btn-primary:hover {
+    background-color: #063f82;
+    border-color: #063f82;
+}
+
+/* Departments Table Card */
+.departments-page > .card {
+    border: 1px solid #e5eaf1;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+/* Table Header */
+.departments-page .table thead th {
+    background-color: #0751a6;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 15px;
+    border-bottom: none;
+}
+
+/* Table Body */
+.departments-page .table tbody td {
+    padding: 14px 15px;
+    color: #344054;
+    vertical-align: middle;
+}
+
+.departments-page .table tbody tr:hover > * {
+    background-color: #f2f7fd;
+}
+
+/* User Count Badge */
+.departments-page .badge {
+    background-color: #e8f1fc !important;
+    color: #0751a6 !important;
+    font-weight: 600;
+    padding: 7px 11px;
+    border-radius: 20px;
+}
+
+/* Rename Button */
+.departments-page .btn-outline-primary {
+    color: #0751a6;
+    border-color: #0751a6;
+    font-weight: 600;
+}
+
+.departments-page .btn-outline-primary:hover {
+    background-color: #0751a6;
+    border-color: #0751a6;
+    color: #ffffff;
+}
+
+/* Responsive Layout */
+@media (max-width: 768px) {
+    .departments-page > form.card {
+        padding: 16px;
+    }
+
+    .departments-page .table {
+        min-width: 650px;
+    }
+
+    .departments-page .input-group {
+        flex-wrap: wrap;
+    }
+}
+
+/* ========================================
+   NEW TICKET PAGE
+======================================== */
+
+.new-ticket-page {
+    padding-bottom: 40px;
+}
+
+/* Back to Tickets */
+.new-ticket-page > div:first-child > a {
+    color: #0751a6 !important;
+    font-weight: 500;
+}
+
+.new-ticket-page > div:first-child > a:hover {
+    color: #063f82 !important;
+}
+
+/* Page Heading */
+.new-ticket-page h1 {
+    color: #0751a6;
+}
+
+/* Description text */
+.new-ticket-page .text-secondary {
+    color: #667085 !important;
+}
+
+/* Main Form Card */
+.new-ticket-page > .card {
+    border: 1px solid #e5eaf1 !important;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Ticket Information Header */
+.new-ticket-page .card-header {
+    background-color: #edf4fc !important;
+    border-bottom: 1px solid #dce8f7 !important;
+}
+
+.new-ticket-page .card-header h2 {
+    color: #0751a6;
+}
+
+/* Form Labels */
+.new-ticket-page .form-label {
+    color: #263445;
+    font-weight: 600;
+}
+
+/* Input Fields */
+.new-ticket-page .form-control,
+.new-ticket-page .form-select {
+    border: 1px solid #d6deea;
+    border-radius: 7px;
+    padding: 10px 12px;
+    color: #344054;
+    background-color: #ffffff;
+}
+
+.new-ticket-page .form-control:focus,
+.new-ticket-page .form-select:focus {
+    border-color: #0751a6;
+    box-shadow: 0 0 0 0.2rem rgba(7, 81, 166, 0.13);
+}
+
+/* Placeholder */
+.new-ticket-page .form-control::placeholder {
+    color: #98a2b3;
+}
+
+/* Helper Text */
+.new-ticket-page .form-text {
+    color: #7b8794;
+    font-size: 12px;
+}
+
+/* Required Asterisk */
+.new-ticket-page .text-danger {
+    color: #dc3545 !important;
+}
+
+/* Divider */
+.new-ticket-page hr {
+    border-color: #e5eaf1;
+    opacity: 1;
+}
+
+/* Submit Button */
+.new-ticket-page .btn-primary {
+    background-color: #0751a6;
+    border-color: #0751a6;
+    font-weight: 600;
+}
+
+.new-ticket-page .btn-primary:hover {
+    background-color: #063f82;
+    border-color: #063f82;
+}
+
+/* Cancel Button */
+.new-ticket-page .btn-outline-secondary {
+    color: #475467;
+    border-color: #d0d5dd;
+    background-color: #ffffff;
+}
+
+.new-ticket-page .btn-outline-secondary:hover {
+    color: #344054;
+    background-color: #f2f4f7;
+    border-color: #98a2b3;
+}
+
+/* Validation Error */
+.new-ticket-page .alert-danger {
+    border-radius: 8px;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    .new-ticket-page .card-body {
+        padding: 20px !important;
+    }
+
+    .new-ticket-page .btn {
+        width: 100%;
+    }
+}
+
+
+
+/* ========================================
+   NAVBAR CONSISTENCY
+======================================== */
+
+.navbar {
+    background-color: #0751a6 !important;
+    padding: 12px 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.navbar .navbar-brand {
+    color: #ffffff !important;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.navbar .navbar-logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    margin-right: 10px;
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+}
+
+.navbar .navbar-nav {
+    gap: 5px;
+}
+
+.navbar .nav-link {
+    color: rgba(255, 255, 255, 0.85) !important;
+    font-weight: 500;
+    padding: 8px 12px !important;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.navbar .nav-link:hover {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.13);
+}
+
+.navbar .nav-link.active {
+    color: #0751a6 !important;
+    background-color: #ffffff;
+    font-weight: 700;
+}
+
+.navbar .badge {
+    background-color: #ffffff !important;
+    color: #0751a6 !important;
+    font-weight: 600;
+    margin-left: 5px;
+}
+
+.navbar .btn-outline-light {
+    border-radius: 6px;
+    font-weight: 600;
+    padding: 6px 14px;
+}
+
+.navbar .btn-outline-light:hover {
+    background-color: #ffffff;
+    color: #0751a6;
+}
+
+.navbar .navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.navbar .navbar-toggler:focus {
+    box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.2);
+}
+
+/* Desktop user information */
+.navbar-user-section {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.navbar-user-info {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #ffffff;
+}
+
+.navbar-user-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.navbar-user-role {
+    background-color: #ffffff !important;
+    color: #0751a6 !important;
+}
+
+.navbar-logout {
+    white-space: nowrap;
+}
+
+/* Mobile username */
+.navbar-mobile-user {
+    display: none;
+}
+
+/* Mobile layout */
+@media (max-width: 991.98px) {
+
+    .navbar .container {
+        position: relative;
+    }
+
+    .navbar-mobile-user {
+        display: block;
+        margin-left: auto;
+        margin-right: 14px;
+        color: #ffffff;
+        font-size: 0.9rem;
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 35%;
+    }
+
+    .navbar .navbar-nav {
+        gap: 2px;
+        padding-top: 12px;
+    }
+
+    .navbar-user-section {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 14px 0 8px;
+        margin-top: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    /* Username is already visible in the mobile header */
+    .navbar-user-name {
+        display: none;
+    }
+
+    .navbar-user-role {
+        display: inline-block;
+    }
+
+    .navbar-logout {
+        display: inline-block;
+        margin-bottom: 8px;
+    }
+}

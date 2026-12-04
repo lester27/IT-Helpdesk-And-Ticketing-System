@@ -140,6 +140,8 @@ $pageTitle = 'New Ticket';
 require __DIR__ . '/../includes/header.php';
 ?>
 
+<div class="container py-4 new-ticket-page">
+    
     <!-- Page Heading -->
     <div class="mb-4">
         <a href="<?= BASE_URL ?>/tickets/index.php"
