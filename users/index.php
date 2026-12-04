@@ -90,6 +90,8 @@ $pageTitle = 'Users';
 require __DIR__ . '/../includes/header.php';
 ?>
 
+<div class="users-page">
+
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h1 class="h3 mb-0">Users</h1>
     <a class="btn btn-primary" href="form.php"><i class="bi bi-person-plus"></i> Add User</a>
@@ -231,6 +233,8 @@ require __DIR__ . '/../includes/header.php';
             </tbody>
         </table>
     </div>
+</div>
+
 </div>
 
 <?php require __DIR__ . '/../includes/footer.php'; ?>

@@ -178,25 +178,499 @@ $pageTitle = 'Dashboard';
 require __DIR__ . '/includes/header.php';
 ?>
 
-<h1 class="h3 mb-4">Welcome, <?= e($user['full_name']) ?></h1>
+<div class="dashboard-page">
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h1 class="h3 mb-1">Welcome, <?= e($user['full_name']) ?></h1>
+        <p class="text-muted mb-0">
+            <?php if (has_role('Employee')): ?>
+                Here's an overview of your submitted support tickets.
+            <?php elseif (has_role('Technician')): ?>
+                Here's an overview of your assigned support tickets.
+            <?php elseif (has_role('Admin')): ?>
+                Here's an overview of the IT Helpdesk system.
+            <?php endif; ?>
+        </p>
+    </div>
+
+    <?php if (has_role('Employee')): ?>
+        <a href="<?= BASE_URL ?>/tickets/create.php" class="btn btn-primary">
+            <i class="bi bi-plus-lg me-1"></i> Report a Problem
+        </a>
+    <?php endif; ?>
+</div>
+
 
 <?php if (has_role('Employee')): ?>
-    <!-- ===== EMPLOYEE DASHBOARD ===== -->
-    <!-- TODO: summary cards (Bootstrap .card in .row/.col) -->
-    <!-- TODO: "My open tickets" table with status + SLA badges -->
-    <!-- TODO: "Report a problem" button -> tickets/create.php -->
+
+    <!-- EMPLOYEE DASHBOARD -->
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1">Open Tickets</p>
+                            <h2 class="fw-bold mb-0">
+                                <?= (int)$myStatusCounts['Open'] ?>
+                            </h2>
+                        </div>
+                        <i class="bi bi-inbox fs-1 text-primary"></i>
+                    </div>
+                    <a href="<?= BASE_URL ?>/tickets/index.php?status=Open"
+                       class="small text-decoration-none d-inline-block mt-3">
+                        View tickets <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1">In Progress</p>
+                            <h2 class="fw-bold mb-0">
+                                <?= (int)$myStatusCounts['In Progress'] ?>
+                            </h2>
+                        </div>
+                        <i class="bi bi-hourglass-split fs-1 text-warning"></i>
+                    </div>
+                    <a href="<?= BASE_URL ?>/tickets/index.php?status=In%20Progress"
+                       class="small text-decoration-none d-inline-block mt-3">
+                        View tickets <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1">Resolved</p>
+                            <h2 class="fw-bold mb-0">
+                                <?= (int)$myStatusCounts['Resolved'] ?>
+                            </h2>
+                        </div>
+                        <i class="bi bi-check-circle fs-1 text-success"></i>
+                    </div>
+                    <a href="<?= BASE_URL ?>/tickets/index.php?status=Resolved"
+                       class="small text-decoration-none d-inline-block mt-3">
+                        View tickets <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- EMPLOYEE OPEN TICKETS TABLE -->
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+            <div>
+                <h5 class="mb-0">My Open Tickets</h5>
+                <small class="text-muted">Your unresolved support requests</small>
+            </div>
+
+            <a href="<?= BASE_URL ?>/tickets/index.php"
+               class="btn btn-sm btn-outline-primary">
+                View All
+            </a>
+        </div>
+
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-3">Ticket</th>
+                            <th>Category</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Assigned To</th>
+                            <th>Due Date</th>
+                            <th>SLA</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <?php if (empty($myOpenTickets)): ?>
+                            <tr>
+                                <td colspan="7" class="text-center py-5">
+                                    <i class="bi bi-inbox fs-1 text-muted"></i>
+                                    <p class="fw-semibold mt-2 mb-1">No open tickets</p>
+                                    <p class="text-muted small mb-0">
+                                        You don't have any unresolved tickets right now.
+                                    </p>
+                                </td>
+                            </tr>
+                        <?php else: ?>
+
+                            <?php foreach ($myOpenTickets as $ticket): ?>
+                                <tr>
+                                    <td class="ps-3">
+                                        <a href="<?= BASE_URL ?>/tickets/view.php?id=<?= (int)$ticket['ticket_id'] ?>"
+                                           class="fw-semibold text-decoration-none">
+                                            #<?= (int)$ticket['ticket_id'] ?>
+                                            - <?= e($ticket['title']) ?>
+                                        </a>
+                                    </td>
+
+                                    <td><?= e($ticket['category_name']) ?></td>
+
+                                    <td><?= e($ticket['priority_name']) ?></td>
+
+                                    <td>
+                                        <span class="badge <?= e(status_badge($ticket['status'])) ?>">
+                                            <?= e($ticket['status']) ?>
+                                        </span>
+                                    </td>
+
+                                    <td><?= e($ticket['assigned_to'] ?? 'Unassigned') ?></td>
+
+                                    <td>
+                                        <?= e($ticket['due_at'] ?? '—') ?>
+                                    </td>
+
+                                    <td>
+                                        <?php if (!empty($ticket['sla_state'])): ?>
+                                            <span class="badge <?= e(sla_badge($ticket['sla_state'])) ?>">
+                                                <?= e($ticket['sla_state']) ?>
+                                            </span>
+                                        <?php else: ?>
+                                            <span class="text-muted">—</span>
+                                        <?php endif; ?>
+                                    </td>
+                                </tr>
+                            <?php endforeach; ?>
+
+                        <?php endif; ?>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
 
 <?php elseif (has_role('Technician')): ?>
-    <!-- ===== TECHNICIAN DASHBOARD ===== -->
-    <!-- TODO: "Assigned to me" table sorted by due_at -->
-    <!-- TODO: At Risk / Breached counters -->
+
+    <!-- TECHNICIAN DASHBOARD -->
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Assigned Tickets</p>
+                    <h2 class="fw-bold mb-0"><?= count($assignedTickets) ?></h2>
+                    <i class="bi bi-ticket-perforated text-primary fs-3"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">At Risk</p>
+                    <h2 class="fw-bold text-warning mb-0">
+                        <?= (int)$mySlaCounts['At Risk'] ?>
+                    </h2>
+                    <i class="bi bi-exclamation-triangle text-warning fs-3"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Breached</p>
+                    <h2 class="fw-bold text-danger mb-0">
+                        <?= (int)$mySlaCounts['Breached'] ?>
+                    </h2>
+                    <i class="bi bi-alarm text-danger fs-3"></i>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- TECHNICIAN ASSIGNED TICKETS -->
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+            <div>
+                <h5 class="mb-0">Assigned to Me</h5>
+                <small class="text-muted">Your unresolved assigned tickets, ordered by due date</small>
+            </div>
+
+            <a href="<?= BASE_URL ?>/tickets/index.php?view=mine"
+               class="btn btn-sm btn-outline-primary">
+                View All
+            </a>
+        </div>
+
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-3">Ticket</th>
+                            <th>Category</th>
+                            <th>Priority</th>
+                            <th>Reported By</th>
+                            <th>Status</th>
+                            <th>Due Date</th>
+                            <th>SLA</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <?php if (empty($assignedTickets)): ?>
+                            <tr>
+                                <td colspan="7" class="text-center py-5">
+                                    <i class="bi bi-clipboard-check fs-1 text-muted"></i>
+                                    <p class="fw-semibold mt-2 mb-1">No assigned tickets</p>
+                                    <p class="text-muted small mb-0">
+                                        You currently have no unresolved assigned tickets.
+                                    </p>
+                                </td>
+                            </tr>
+                        <?php else: ?>
+
+                            <?php foreach ($assignedTickets as $ticket): ?>
+                                <tr>
+                                    <td class="ps-3">
+                                        <a href="<?= BASE_URL ?>/tickets/view.php?id=<?= (int)$ticket['ticket_id'] ?>"
+                                           class="fw-semibold text-decoration-none">
+                                            #<?= (int)$ticket['ticket_id'] ?>
+                                            - <?= e($ticket['title']) ?>
+                                        </a>
+                                    </td>
+
+                                    <td><?= e($ticket['category_name']) ?></td>
+
+                                    <td><?= e($ticket['priority_name']) ?></td>
+
+                                    <td><?= e($ticket['created_by']) ?></td>
+
+                                    <td>
+                                        <span class="badge <?= e(status_badge($ticket['status'])) ?>">
+                                            <?= e($ticket['status']) ?>
+                                        </span>
+                                    </td>
+
+                                    <td><?= e($ticket['due_at'] ?? '—') ?></td>
+
+                                    <td>
+                                        <?php if (!empty($ticket['sla_state'])): ?>
+                                            <span class="badge <?= e(sla_badge($ticket['sla_state'])) ?>">
+                                                <?= e($ticket['sla_state']) ?>
+                                            </span>
+                                        <?php else: ?>
+                                            <span class="text-muted">—</span>
+                                        <?php endif; ?>
+                                    </td>
+                                </tr>
+                            <?php endforeach; ?>
+
+                        <?php endif; ?>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
 
 <?php elseif (has_role('Admin')): ?>
-    <!-- ===== ADMIN DASHBOARD ===== -->
-    <!-- TODO: Unassigned / At Risk / Breached counter cards -->
-    <!-- TODO: Technician workload table (R2) -->
-    <!-- TODO: Recurring equipment under warranty alert (R3) -->
+
+    <!-- ADMIN DASHBOARD -->
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Unassigned Tickets</p>
+                    <h2 class="fw-bold mb-0"><?= (int)$unassignedCount ?></h2>
+                    <i class="bi bi-inbox text-primary fs-3"></i>
+                    <a href="<?= BASE_URL ?>/tickets/index.php?unassigned=1"
+                       class="small text-decoration-none d-block mt-2">
+                        View unassigned tickets <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">At Risk Tickets</p>
+                    <h2 class="fw-bold text-warning mb-0">
+                        <?= (int)$slaCounts['At Risk'] ?>
+                    </h2>
+                    <i class="bi bi-exclamation-triangle text-warning fs-3"></i>
+                    <a href="<?= BASE_URL ?>/tickets/index.php?sla_state=At%20Risk"
+                       class="small text-decoration-none d-block mt-2">
+                        View at-risk tickets <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Breached Tickets</p>
+                    <h2 class="fw-bold text-danger mb-0">
+                        <?= (int)$slaCounts['Breached'] ?>
+                    </h2>
+                    <i class="bi bi-alarm text-danger fs-3"></i>
+                    <a href="<?= BASE_URL ?>/tickets/index.php?sla_state=Breached"
+                       class="small text-decoration-none d-block mt-2">
+                        View breached tickets <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- TECHNICIAN WORKLOAD -->
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0">Technician Workload</h5>
+            <small class="text-muted">Number of unresolved tickets assigned to each active technician</small>
+        </div>
+
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-3">Technician</th>
+                            <th>Open Tickets</th>
+                            <th>Workload</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <?php if (empty($workload)): ?>
+                            <tr>
+                                <td colspan="3" class="text-center text-muted py-4">
+                                    No active technicians found.
+                                </td>
+                            </tr>
+                        <?php else: ?>
+
+                            <?php foreach ($workload as $tech): ?>
+                                <tr>
+                                    <td class="ps-3">
+                                        <i class="bi bi-person-circle me-2 text-muted"></i>
+                                        <?= e($tech['full_name']) ?>
+                                    </td>
+
+                                    <td>
+                                        <span class="badge bg-primary">
+                                            <?= (int)$tech['open_tickets'] ?>
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <?php
+                                        $ticketCount = (int)$tech['open_tickets'];
+                                        $workloadClass = $ticketCount >= 10
+                                            ? 'bg-danger'
+                                            : ($ticketCount >= 5 ? 'bg-warning' : 'bg-success');
+                                        ?>
+                                        <span class="badge <?= $workloadClass ?>">
+                                            <?= $ticketCount >= 10 ? 'High' : ($ticketCount >= 5 ? 'Moderate' : 'Low') ?>
+                                        </span>
+                                    </td>
+                                </tr>
+                            <?php endforeach; ?>
+
+                        <?php endif; ?>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- RECURRING EQUIPMENT ALERT -->
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0">
+                <i class="bi bi-tools me-2"></i>
+                Recurring Equipment Under Warranty
+            </h5>
+            <small class="text-muted">
+                Equipment with at least three tickets within the last 90 days and still under warranty
+            </small>
+        </div>
+
+        <div class="card-body">
+
+            <?php if (empty($recurring)): ?>
+
+                <div class="alert alert-success mb-0">
+                    <i class="bi bi-check-circle me-2"></i>
+                    No recurring equipment issues detected under warranty.
+                </div>
+
+            <?php else: ?>
+
+                <div class="alert alert-warning">
+                    <i class="bi bi-exclamation-triangle me-2"></i>
+                    <strong><?= count($recurring) ?> equipment item(s)</strong>
+                    have recurring support issues and are still under warranty.
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Equipment Type</th>
+                                <th>Brand</th>
+                                <th>Model</th>
+                                <th>Serial Number</th>
+                                <th>Warranty Expiry</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <?php foreach ($recurring as $equipment): ?>
+                                <tr>
+                                    <td><?= e($equipment['equipment_type']) ?></td>
+                                    <td><?= e($equipment['brand'] ?? '—') ?></td>
+                                    <td><?= e($equipment['model'] ?? '—') ?></td>
+                                    <td><?= e($equipment['serial_number'] ?? '—') ?></td>
+                                    <td><?= e($equipment['warranty_expiry'] ?? '—') ?></td>
+                                </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
+
+            <?php endif; ?>
+
+        </div>
+    </div>
+
 <?php endif; ?>
 
-<?php require __DIR__ . '/includes/footer.php'; ?>
+</div>
 
+<?php require __DIR__ . '/includes/footer.php'; ?>

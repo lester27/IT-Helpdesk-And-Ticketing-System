@@ -72,6 +72,8 @@ $pageTitle = 'Departments';
 require __DIR__ . '/../includes/header.php';
 ?>
 
+<div class="departments-page">
+
 <h1 class="h3 mb-3">Departments</h1>
 
 <!-- ===== ADD DEPARTMENT FORM ===== -->
@@ -121,6 +123,8 @@ require __DIR__ . '/../includes/header.php';
             </tbody>
         </table>
     </div>
+</div>
+
 </div>
 
 <?php require __DIR__ . '/../includes/footer.php'; ?>

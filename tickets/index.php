@@ -105,6 +105,8 @@ $pageTitle = 'Tickets';
 require __DIR__ . '/../includes/header.php';
 ?>
 
+<div class="tickets-page">
+
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h1 class="h3 mb-0">Tickets</h1>
     <?php if (has_role('Employee')): ?>
@@ -255,6 +257,7 @@ require __DIR__ . '/../includes/header.php';
 
 
 
+</div>
 
 <?php require __DIR__ . '/../includes/footer.php'; ?>
 
