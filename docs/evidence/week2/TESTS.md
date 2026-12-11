@@ -268,11 +268,11 @@ Use the browser and keep the URL bar visible in each screenshot.
 
 | ID | Login | URL | Expected | Screenshot |
 |---|---|---|---|---|
-| ROLE-001 | None | `/IT-Helpdesk-And-Ticketing-System/reports/index.php` | Redirect to login | `roles/ROLE-001-unauth-redirect.png` |
-| ROLE-002 | Employee | `/IT-Helpdesk-And-Ticketing-System/reports/index.php` | HTTP 403 | `roles/ROLE-002-employee-403.png` |
-| ROLE-003 | Technician | `/IT-Helpdesk-And-Ticketing-System/reports/index.php` | HTTP 403 | `roles/ROLE-003-technician-403.png` |
-| ROLE-004 | Admin (`admin` / `password`) | `/IT-Helpdesk-And-Ticketing-System/reports/index.php` | Page loads with no fatal error | `roles/ROLE-004-admin-200.png` |
-| ROLE-005 | `tech.old` | `/IT-Helpdesk-And-Ticketing-System/login.php` | Login fails because inactive | `roles/ROLE-005-inactive-login.png` |
+| ROLE-001 | None | `/IT-Helpdesk-DBA-Final-Project/reports/index.php` | Redirect to login | `roles/ROLE-001-unauth-redirect.png` |
+| ROLE-002 | Employee | `/IT-Helpdesk-DBA-Final-Project/reports/index.php` | HTTP 403 | `roles/ROLE-002-employee-403.png` |
+| ROLE-003 | Technician | `/IT-Helpdesk-DBA-Final-Project/reports/index.php` | HTTP 403 | `roles/ROLE-003-technician-403.png` |
+| ROLE-004 | Admin (`admin` / `password`) | `/IT-Helpdesk-DBA-Final-Project/reports/index.php` | Page loads with no fatal error | `roles/ROLE-004-admin-200.png` |
+| ROLE-005 | `tech.old` | `/IT-Helpdesk-DBA-Final-Project/login.php` | Login fails because inactive | `roles/ROLE-005-inactive-login.png` |
 
 These role screenshots were waived by the task owner.
 

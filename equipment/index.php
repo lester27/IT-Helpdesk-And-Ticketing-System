@@ -46,17 +46,6 @@ $st = $pdo->prepare($sql);
 $st->execute($params);
 $equipment = $st->fetchAll(PDO::FETCH_ASSOC);
 
-function equipment_badge(string $status): string
-{
-    return match ($status) {
-        'In Stock'     => 'text-bg-success',
-        'Assigned'     => 'text-bg-primary',
-        'Under Repair' => 'text-bg-warning',
-        'Retired'      => 'text-bg-secondary',
-        default        => 'text-bg-light',
-    };
-}
-
 $today = new DateTimeImmutable('today');
 $soon  = $today->modify('+30 days');
 
@@ -121,7 +110,7 @@ require __DIR__ . '/../includes/header.php';
             </thead>
             <tbody>
             <?php if (!$equipment): ?>
-                <tr><td colspan="9" class="text-center text-muted py-4">No equipment found.</td></tr>
+                <tr><td colspan="<?= has_role('Admin') ? 9 : 8 ?>" class="text-center text-muted py-4">No equipment found.</td></tr>
             <?php endif; ?>
             <?php foreach ($equipment as $row):
                 $id = (int)$row['equipment_id'];
@@ -137,7 +126,7 @@ require __DIR__ . '/../includes/header.php';
                     <td><span class="badge <?= equipment_badge((string)$row['status']) ?>"><?= e($row['status']) ?></span></td>
                     <td>
                         <?php if ($exp): ?>
-                            <?= e($exp->format('Y-m-d')) ?>
+                            <?= e(format_date($row['warranty_expiry'])) ?>
                             <?php if ($expired): ?><span class="badge text-bg-danger">Expired</span>
                             <?php elseif ($expiring): ?><span class="badge text-bg-warning">Expiring soon</span><?php endif; ?>
                         <?php else: ?>

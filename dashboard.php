@@ -337,7 +337,7 @@ require __DIR__ . '/includes/header.php';
                                     <td><?= e($ticket['assigned_to'] ?? 'Unassigned') ?></td>
 
                                     <td>
-                                        <?= e($ticket['due_at'] ?? '—') ?>
+                                        <?= e(format_datetime($ticket['due_at'])) ?>
                                     </td>
 
                                     <td>
@@ -369,9 +369,13 @@ require __DIR__ . '/includes/header.php';
         <div class="col-md-4">
             <div class="card border-0 shadow-sm h-100">
                 <div class="card-body">
-                    <p class="text-muted mb-1">Assigned Tickets</p>
-                    <h2 class="fw-bold mb-0"><?= count($assignedTickets) ?></h2>
-                    <i class="bi bi-ticket-perforated text-primary fs-3"></i>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1">Assigned Tickets</p>
+                            <h2 class="fw-bold mb-0"><?= count($assignedTickets) ?></h2>
+                        </div>
+                        <i class="bi bi-ticket-perforated fs-1 text-primary"></i>
+                    </div>
                 </div>
             </div>
         </div>
@@ -379,11 +383,15 @@ require __DIR__ . '/includes/header.php';
         <div class="col-md-4">
             <div class="card border-0 shadow-sm h-100">
                 <div class="card-body">
-                    <p class="text-muted mb-1">At Risk</p>
-                    <h2 class="fw-bold text-warning mb-0">
-                        <?= (int)$mySlaCounts['At Risk'] ?>
-                    </h2>
-                    <i class="bi bi-exclamation-triangle text-warning fs-3"></i>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1">At Risk</p>
+                            <h2 class="fw-bold text-warning mb-0">
+                                <?= (int)$mySlaCounts['At Risk'] ?>
+                            </h2>
+                        </div>
+                        <i class="bi bi-exclamation-triangle fs-1 text-warning"></i>
+                    </div>
                 </div>
             </div>
         </div>
@@ -391,11 +399,15 @@ require __DIR__ . '/includes/header.php';
         <div class="col-md-4">
             <div class="card border-0 shadow-sm h-100">
                 <div class="card-body">
-                    <p class="text-muted mb-1">Breached</p>
-                    <h2 class="fw-bold text-danger mb-0">
-                        <?= (int)$mySlaCounts['Breached'] ?>
-                    </h2>
-                    <i class="bi bi-alarm text-danger fs-3"></i>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1">Breached</p>
+                            <h2 class="fw-bold text-danger mb-0">
+                                <?= (int)$mySlaCounts['Breached'] ?>
+                            </h2>
+                        </div>
+                        <i class="bi bi-alarm fs-1 text-danger"></i>
+                    </div>
                 </div>
             </div>
         </div>
@@ -468,7 +480,7 @@ require __DIR__ . '/includes/header.php';
                                         </span>
                                     </td>
 
-                                    <td><?= e($ticket['due_at'] ?? '—') ?></td>
+                                    <td><?= e(format_datetime($ticket['due_at'])) ?></td>
 
                                     <td>
                                         <?php if (!empty($ticket['sla_state'])): ?>
@@ -499,11 +511,15 @@ require __DIR__ . '/includes/header.php';
         <div class="col-md-4">
             <div class="card border-0 shadow-sm h-100">
                 <div class="card-body">
-                    <p class="text-muted mb-1">Unassigned Tickets</p>
-                    <h2 class="fw-bold mb-0"><?= (int)$unassignedCount ?></h2>
-                    <i class="bi bi-inbox text-primary fs-3"></i>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1">Unassigned Tickets</p>
+                            <h2 class="fw-bold mb-0"><?= (int)$unassignedCount ?></h2>
+                        </div>
+                        <i class="bi bi-inbox fs-1 text-primary"></i>
+                    </div>
                     <a href="<?= BASE_URL ?>/tickets/index.php?unassigned=1"
-                       class="small text-decoration-none d-block mt-2">
+                       class="small text-decoration-none d-inline-block mt-3">
                         View unassigned tickets <i class="bi bi-arrow-right"></i>
                     </a>
                 </div>
@@ -513,13 +529,17 @@ require __DIR__ . '/includes/header.php';
         <div class="col-md-4">
             <div class="card border-0 shadow-sm h-100">
                 <div class="card-body">
-                    <p class="text-muted mb-1">At Risk Tickets</p>
-                    <h2 class="fw-bold text-warning mb-0">
-                        <?= (int)$slaCounts['At Risk'] ?>
-                    </h2>
-                    <i class="bi bi-exclamation-triangle text-warning fs-3"></i>
-                    <a href="<?= BASE_URL ?>/tickets/index.php?sla_state=At%20Risk"
-                       class="small text-decoration-none d-block mt-2">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1">At Risk Tickets</p>
+                            <h2 class="fw-bold text-warning mb-0">
+                                <?= (int)$slaCounts['At Risk'] ?>
+                            </h2>
+                        </div>
+                        <i class="bi bi-exclamation-triangle fs-1 text-warning"></i>
+                    </div>
+                    <a href="<?= BASE_URL ?>/tickets/index.php?status=unresolved&sla_state=At%20Risk"
+                       class="small text-decoration-none d-inline-block mt-3">
                         View at-risk tickets <i class="bi bi-arrow-right"></i>
                     </a>
                 </div>
@@ -529,13 +549,17 @@ require __DIR__ . '/includes/header.php';
         <div class="col-md-4">
             <div class="card border-0 shadow-sm h-100">
                 <div class="card-body">
-                    <p class="text-muted mb-1">Breached Tickets</p>
-                    <h2 class="fw-bold text-danger mb-0">
-                        <?= (int)$slaCounts['Breached'] ?>
-                    </h2>
-                    <i class="bi bi-alarm text-danger fs-3"></i>
-                    <a href="<?= BASE_URL ?>/tickets/index.php?sla_state=Breached"
-                       class="small text-decoration-none d-block mt-2">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1">Breached Tickets</p>
+                            <h2 class="fw-bold text-danger mb-0">
+                                <?= (int)$slaCounts['Breached'] ?>
+                            </h2>
+                        </div>
+                        <i class="bi bi-alarm fs-1 text-danger"></i>
+                    </div>
+                    <a href="<?= BASE_URL ?>/tickets/index.php?status=unresolved&sla_state=Breached"
+                       class="small text-decoration-none d-inline-block mt-3">
                         View breached tickets <i class="bi bi-arrow-right"></i>
                     </a>
                 </div>
@@ -581,7 +605,7 @@ require __DIR__ . '/includes/header.php';
                                     </td>
 
                                     <td>
-                                        <span class="badge bg-primary">
+                                        <span class="badge text-bg-primary">
                                             <?= (int)$tech['open_tickets'] ?>
                                         </span>
                                     </td>
@@ -590,8 +614,8 @@ require __DIR__ . '/includes/header.php';
                                         <?php
                                         $ticketCount = (int)$tech['open_tickets'];
                                         $workloadClass = $ticketCount >= 10
-                                            ? 'bg-danger'
-                                            : ($ticketCount >= 5 ? 'bg-warning' : 'bg-success');
+                                            ? 'text-bg-danger'
+                                            : ($ticketCount >= 5 ? 'text-bg-warning' : 'text-bg-success');
                                         ?>
                                         <span class="badge <?= $workloadClass ?>">
                                             <?= $ticketCount >= 10 ? 'High' : ($ticketCount >= 5 ? 'Moderate' : 'Low') ?>
@@ -655,9 +679,14 @@ require __DIR__ . '/includes/header.php';
                                 <tr>
                                     <td><?= e($equipment['equipment_type']) ?></td>
                                     <td><?= e($equipment['brand'] ?? '—') ?></td>
-                                    <td><?= e($equipment['model'] ?? '—') ?></td>
+                                    <td>
+                                        <a href="<?= BASE_URL ?>/equipment/view.php?id=<?= (int)$equipment['equipment_id'] ?>"
+                                           class="fw-semibold text-decoration-none">
+                                            <?= e($equipment['model'] ?? '—') ?>
+                                        </a>
+                                    </td>
                                     <td><?= e($equipment['serial_number'] ?? '—') ?></td>
-                                    <td><?= e($equipment['warranty_expiry'] ?? '—') ?></td>
+                                    <td><?= e(format_date($equipment['warranty_expiry'])) ?></td>
                                 </tr>
                             <?php endforeach; ?>
                         </tbody>

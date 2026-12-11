@@ -35,7 +35,7 @@ verify_csrf();
 $ticketId = (int)($_POST['ticket_id'] ?? 0);
 $technicianId = (int)($_POST['technician_id'] ?? 0);
 
-$sql = "SELECT t.ticket_id, t.status, t.category_id
+$sql = "SELECT t.ticket_id, t.status, t.category_id, t.assigned_to
         FROM tickets t
         WHERE ticket_id = ?";
 
@@ -45,13 +45,11 @@ $ticket = $stmt->fetch();
 
 if (!$ticket) {
     redirect(BASE_URL . '/tickets/index.php');
-    exit;
 }
 
 if ($ticket['status'] === 'Resolved') {
     flash('danger', 'Resolved tickets cannot be assigned');
     redirect(BASE_URL . '/tickets/view.php?id=' . $ticketId);
-    exit;
 }
 
 $sql = "SELECT u.user_id, u.full_name
@@ -65,7 +63,6 @@ $tech = $stmt->fetch();
 if (!$tech) {
     flash('danger', 'Inactive or invalid technician');
     redirect(BASE_URL . '/tickets/view.php?id=' . $ticketId);
-    exit;
 }
 
 $sql = "SELECT *
@@ -75,8 +72,13 @@ $sql = "SELECT *
 $stmt = db()->prepare($sql);
 $stmt->execute([$technicianId, $ticket['category_id']]);
 
-if(!$stmt->fetch()) {
+if (!$stmt->fetch()) {
     flash('danger', 'Technician is not qualified. Add the qualification first in Skills');
+    redirect(BASE_URL . '/tickets/view.php?id=' . $ticketId);
+}
+
+if ((int)$ticket['assigned_to'] === $technicianId) {
+    flash('info', $tech['full_name'] . ' is already assigned to this ticket.');
     redirect(BASE_URL . '/tickets/view.php?id=' . $ticketId);
 }
 
@@ -90,12 +92,15 @@ try {
         VALUES (?, ?, NULL, NULL, ?)";
 
     $stmt = db()->prepare($sql);
-    $stmt->execute([$ticketId, current_user()['user_id'], 'Assigned to ' . $tech['full_name']]);
+    $stmt->execute([$ticketId, current_user()['user_id'], 'Assigned to ' . $tech['full_name'] . '.']);
     db()->commit();
     flash('success', 'Assigned to ' . $tech['full_name']);
 } catch (Throwable $e) {
-    db()->rollBack();
-    throw $e;
+    if (db()->inTransaction()) {
+        db()->rollBack();
+    }
+    error_log($e->getMessage());
+    flash('danger', 'Unable to assign technician right now. Please try again.');
 }
 
 

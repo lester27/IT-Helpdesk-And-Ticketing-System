@@ -100,7 +100,7 @@ The rules below split into two groups. BR1 to BR15 live in the database and hold
 | :---- | :---- | :---- |
 | BR10 | Each priority has one resolution target, in hours. | priorities.resolution\_hours, CHECK greater than 0 |
 | BR11 | A ticket’s due date is its creation time plus the resolution target of its priority, set when the ticket is created. | BEFORE INSERT trigger trg\_tickets\_bi |
-| BR12 | An unresolved ticket is At Risk when less than 20% of its target time remains and Breached once the due date has passed. Otherwise it is On Track. A resolved ticket is met if resolved on or before the due date and Breached if later. Overdue hours are the hours past the due date, up to now or up to resolution. | View v\_ticket\_sla |
+| BR12 | An unresolved ticket is At Risk when less than 20% of its target time remains and Breached once the due date has passed. Otherwise it is On Track. A resolved ticket is Met if resolved on or before the due date and Breached if later. Overdue hours are the hours past the due date, up to now or up to resolution. | View v\_ticket\_sla |
 
 #### **Equipment**
 
@@ -121,6 +121,8 @@ The rules below split into two groups. BR1 to BR15 live in the database and hold
 
 # **Entity Relationship Diagram**
 
+![Entity Relationship Diagram](erd.png)
+
 # **Data Dictionary**
 
 ### **departments (lookup)**
@@ -130,16 +132,12 @@ The rules below split into two groups. BR1 to BR15 live in the database and hold
 | department\_id | INT | PK | No | AUTO\_INCREMENT | Unique department ID |
 | department\_name | VARCHAR(100) |  | No | UNIQUE | Name of the department |
 
-## 
-
 ### **categories (lookup)**
 
 | Column | Type | Key | Null | Constraint / default | Description |
 | :---- | :---- | :---- | :---- | :---- | :---- |
 | category\_id | INT | PK | No | AUTO\_INCREMENT | Unique category ID |
 | category\_name | VARCHAR(50) |  | No | UNIQUE | Hardware, Software, Network, Account Access, Other |
-
-## 
 
 ### **priorities (lookup and configuration)**
 
@@ -149,15 +147,13 @@ The rules below split into two groups. BR1 to BR15 live in the database and hold
 | priority\_name | VARCHAR(20) |  | No | UNIQUE | Low, Medium, High, Urgent |
 | resolution\_hours | INT |  | No | CHECK (resolution\_hours \> 0\) | Hours allowed to resolve a ticket of this priority (BR10) |
 
-### **technician\_skills (new)**
+### **technician\_skills (junction)**
 
 | Column | Type | Key | Null | Constraint / default | Description |
 | :---- | :---- | :---- | :---- | :---- | :---- |
 | user\_id | INT | PK, FK → users | No |  | The Technician (BR5) |
 | category\_id | INT | PK, FK → categories | No |  | A category the Technician is qualified to handle (BR5) |
 | added\_at | TIMESTAMP |  | No | DEFAULT CURRENT\_TIMESTAMP | When the qualification was recorded |
-
-## 
 
 ### **users (master)**
 
@@ -173,8 +169,6 @@ The rules below split into two groups. BR1 to BR15 live in the database and hold
 | is\_active | BOOLEAN |  | No | DEFAULT TRUE | FALSE for deactivated users (BR4) |
 | created\_at | TIMESTAMP |  | No | DEFAULT CURRENT\_TIMESTAMP | When the account was created |
 
-##  
-
 ### **equipment (master)**
 
 | Column | Type | Key | Null | Constraint / default | Description |
@@ -187,8 +181,6 @@ The rules below split into two groups. BR1 to BR15 live in the database and hold
 | status | VARCHAR(20) |  | No | CHECK IN (‘In Stock’,’Assigned’,’Under Repair’,’Retired’), DEFAULT ‘In Stock’ | Current equipment status (BR13) |
 | warranty\_expiry | DATE |  | Yes |  | Last day of warranty, empty if unknown or none |
 | assigned\_user\_id | INT | FK → users | Yes |  | Current holder, empty if not held (BR14) |
-
-## 
 
 ### **tickets (transaction)**
 
@@ -207,8 +199,6 @@ The rules below split into two groups. BR1 to BR15 live in the database and hold
 | due\_at | TIMESTAMP |  | No | Set by trigger trg\_tickets\_bi | created\_at plus the priority’s resolution\_hours (BR11) |
 | resolved\_at | TIMESTAMP |  | Yes |  | When the ticket became Resolved, empty if not resolved |
 
-## 
-
 ### **ticket\_updates (transaction)**
 
 | Column | Type | Key | Null | Constraint / default | Description |
@@ -220,3 +210,10 @@ The rules below split into two groups. BR1 to BR15 live in the database and hold
 | new\_status | VARCHAR(20) |  | Yes | CHECK IN (‘Open’,’In Progress’,’Resolved’) | Status after the change, empty for plain comments |
 | comment | TEXT |  | Yes |  | Comment text |
 | created\_at | TIMESTAMP |  | No | DEFAULT CURRENT\_TIMESTAMP | When the update was made |
+
+# **Implementation and Technical Notes**
+
+* **Database Engine Compatibility:** `INTERSECT` (used by report R3) requires **MySQL 8.0.31+** or **MariaDB 10.3+**, and enforced `CHECK` constraints require **MySQL 8.0.16+** or **MariaDB 10.2+**. XAMPP ships MariaDB 10.4+, which satisfies both requirements.
+* **Seeded Priority SLA Targets (BR10):** Low = 72 hours, Medium = 48 hours, High = 24 hours, Urgent = 4 hours.
+* **Least-Privilege Application Account (`database/04_security.sql`):** The `helpdesk_app` MySQL user grants `SELECT`, `INSERT`, and `UPDATE` on `it_helpdesk.*`, plus `DELETE` solely on `it_helpdesk.technician_skills` (for managing technician qualifications in `users/skills.php`), with no `DROP`, `ALTER`, `CREATE`, or `DELETE` on core tables.
+* **Backup and Restore (`docs/BACKUP.md`):** Full logical backups use `mysqldump` with `--single-transaction`, `--triggers`, `--routines`, `--events`, `--add-drop-database`, `--default-character-set=utf8mb4`, and `--result-file`.

@@ -25,7 +25,7 @@ INSERT INTO categories (category_name) VALUES
 ('Account Access'),  -- 4
 ('Other');           -- 5
 
--- TODO(team): confirm the resolution targets with the group
+-- Priority SLA targets (BR10): Low 72h, Medium 48h, High 24h, Urgent 4h
 INSERT INTO priorities (priority_name, resolution_hours) VALUES
 ('Low',    72),  -- 1
 ('Medium', 48),  -- 2

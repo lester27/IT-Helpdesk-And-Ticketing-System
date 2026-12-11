@@ -172,7 +172,7 @@ When restoring onto a **new or freshly reinstalled XAMPP server**, re-apply the 
 
 ```powershell
 & "C:\xampp\mysql\bin\mysql.exe" -h 127.0.0.1 -P 3306 -u root `
-    -e "SOURCE C:/xampp/htdocs/IT-Helpdesk-And-Ticketing-System/database/04_security.sql"
+    -e "SOURCE C:/xampp/htdocs/IT-Helpdesk-DBA-Final-Project/database/04_security.sql"
 ```
 
 Then confirm `config/db.php` points to the restored server's host, port, username, and password.

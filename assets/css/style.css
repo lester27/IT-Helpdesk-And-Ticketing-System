@@ -463,11 +463,16 @@ main.container:has(.login-page) > .alert {
     font-weight: 700;
 }
 
+.tickets-page .card {
+    border: 1px solid #e1e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
 .tickets-page .table {
     background: #ffffff;
-    border: 1px solid #e1e8f0;
-    border-radius: 10px;
-    overflow: hidden;
+    margin-bottom: 0;
 }
 
 .tickets-page .table thead th {
@@ -475,6 +480,7 @@ main.container:has(.login-page) > .alert {
     color: #ffffff;
     padding: 13px 12px;
     white-space: nowrap;
+    border-color: #0751a6;
 }
 
 .tickets-page .table tbody td {
@@ -496,6 +502,16 @@ main.container:has(.login-page) > .alert {
     text-decoration: underline;
 }
 
+.tickets-page .btn-primary {
+    background-color: #0751a6;
+    border-color: #0751a6;
+}
+
+.tickets-page .btn-primary:hover {
+    background-color: #063f82;
+    border-color: #063f82;
+}
+
 .tickets-page .btn-outline-primary {
     color: #0751a6;
     border-color: #0751a6;
@@ -504,14 +520,6 @@ main.container:has(.login-page) > .alert {
 .tickets-page .btn-outline-primary:hover {
     color: #ffffff;
     background: #0751a6;
-}
-
-@media (max-width: 768px) {
-    .tickets-page .table {
-        display: block;
-        overflow-x: auto;
-        white-space: nowrap;
-    }
 }
 
 /* ========================================
@@ -613,11 +621,6 @@ main.container:has(.login-page) > .alert {
     .equipment-page .table-responsive {
         overflow-x: auto;
     }
-}
-
-.equipment-page .table tbody tr.table-danger > * {
-    background-color: #fff1f0;
-    color: #6c757d;
 }
 
 .equipment-page .table tbody tr.table-danger > * {
@@ -1130,4 +1133,255 @@ main.container:has(.login-page) > .alert {
         display: inline-block;
         margin-bottom: 8px;
     }
+}
+
+/* ========================================
+   REPORTS PAGE DESIGN
+======================================== */
+
+.reports-page {
+    color: #212529;
+}
+
+.reports-page h1,
+.reports-page h2 {
+    color: #0751a6;
+    font-weight: 700;
+}
+
+.reports-page .nav-tabs {
+    border-bottom: 1px solid #dee2e6;
+    gap: 5px;
+}
+
+.reports-page .nav-tabs .nav-link {
+    color: #0751a6;
+    border: 1px solid transparent;
+    border-radius: 8px 8px 0 0;
+    padding: 10px 16px;
+    font-weight: 500;
+    transition: 0.2s ease;
+}
+
+.reports-page .nav-tabs .nav-link:hover {
+    background-color: #edf4fc;
+    border-color: #dee2e6;
+}
+
+.reports-page .nav-tabs .nav-link.active {
+    color: #0751a6;
+    background-color: #ffffff;
+    border-color: #dee2e6 #dee2e6 #ffffff;
+    font-weight: 700;
+}
+
+.reports-page .report-summary-card {
+    border: 1px solid #e1e8f0;
+    border-radius: 12px;
+    height: 100%;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.reports-page .report-summary-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(7, 81, 166, 0.10);
+}
+
+.reports-page .report-summary-card .card-body {
+    padding: 1.25rem;
+}
+
+.reports-page .report-label {
+    color: var(--bs-secondary-color);
+    font-size: 0.875rem;
+}
+
+.reports-page .report-number {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+.reports-page .card {
+    border: 1px solid #e1e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.reports-page .card-header {
+    background-color: #ffffff !important;
+    border-bottom: 1px solid #e1e8f0;
+    padding: 16px 20px;
+}
+
+.reports-page .report-table th {
+    white-space: nowrap;
+    font-size: 0.85rem;
+}
+
+.reports-page .report-table thead th {
+    background-color: #0751a6;
+    color: #ffffff;
+    border-color: #0751a6;
+    padding: 13px 12px;
+    font-weight: 600;
+}
+
+.reports-page .report-table tbody td {
+    padding: 12px;
+    vertical-align: middle;
+}
+
+.reports-page .report-table tbody tr:hover {
+    background-color: #edf4fc;
+}
+
+.reports-page .report-table a {
+    color: #0751a6;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.reports-page .report-table a:hover {
+    text-decoration: underline;
+}
+
+.reports-page .btn-outline-secondary {
+    color: #0751a6;
+    border-color: #0751a6;
+}
+
+.reports-page .btn-outline-secondary:hover {
+    color: #ffffff;
+    background-color: #0751a6;
+    border-color: #0751a6;
+}
+
+.reports-page .report-empty {
+    padding: 2.5rem 1rem;
+    text-align: center;
+    color: var(--bs-secondary-color);
+}
+
+@media (max-width: 768px) {
+    .reports-page .nav-tabs {
+        flex-wrap: wrap;
+    }
+
+    .reports-page .nav-tabs .nav-link {
+        padding: 8px 10px;
+        font-size: 0.85rem;
+    }
+}
+
+@media print {
+    .sidebar,
+    .navbar,
+    .nav-tabs,
+    .no-print,
+    button {
+        display: none !important;
+    }
+
+    .tab-pane {
+        display: block !important;
+        opacity: 1 !important;
+        page-break-after: always;
+    }
+
+    .tab-content {
+        border: none !important;
+    }
+
+    body {
+        background: white !important;
+    }
+}
+
+/* ========================================
+   DETAIL, FORM & ERROR PAGES
+======================================== */
+
+.ticket-view-page h1,
+.equipment-view-page h1,
+.form-page h1,
+.error-page h1 {
+    color: #0751a6;
+    font-weight: 700;
+}
+
+.ticket-view-page .card,
+.equipment-view-page .card,
+.form-page .card {
+    border: 1px solid #e1e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.ticket-view-page .card-header,
+.equipment-view-page .card-header,
+.form-page .card-header {
+    background-color: #ffffff !important;
+    border-bottom: 1px solid #e1e8f0;
+    color: #0751a6;
+    padding: 14px 20px;
+}
+
+.equipment-view-page .table thead th {
+    background-color: #0751a6;
+    color: #ffffff;
+    border-color: #0751a6;
+    padding: 13px 12px;
+    white-space: nowrap;
+}
+
+.equipment-view-page .table tbody tr:hover {
+    background-color: #edf4fc;
+}
+
+.ticket-view-page .card a:not(.btn),
+.equipment-view-page .table a:not(.btn) {
+    color: #0751a6;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.ticket-view-page .card a:not(.btn):hover,
+.equipment-view-page .table a:not(.btn):hover {
+    text-decoration: underline;
+}
+
+.ticket-view-page .btn-primary,
+.equipment-view-page .btn-primary,
+.form-page .btn-primary,
+.error-page .btn-primary {
+    background-color: #0751a6;
+    border-color: #0751a6;
+}
+
+.ticket-view-page .btn-primary:hover,
+.equipment-view-page .btn-primary:hover,
+.form-page .btn-primary:hover,
+.error-page .btn-primary:hover {
+    background-color: #063f82;
+    border-color: #063f82;
+}
+
+.ticket-view-page .btn-outline-primary,
+.equipment-view-page .btn-outline-primary,
+.form-page .btn-outline-primary {
+    color: #0751a6;
+    border-color: #0751a6;
+}
+
+.ticket-view-page .btn-outline-primary:hover,
+.equipment-view-page .btn-outline-primary:hover,
+.form-page .btn-outline-primary:hover {
+    background-color: #0751a6;
+    border-color: #0751a6;
+    color: #ffffff;
 }
