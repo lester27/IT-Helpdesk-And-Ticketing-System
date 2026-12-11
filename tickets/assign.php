@@ -6,15 +6,12 @@
  * POST: csrf, ticket_id, technician_id
  *
  * Checks (all must pass):
- *   - current user is Admin
- *   - ticket exists and status <> 'Resolved' (BR18)
- *   - technician: role = 'Technician' AND is_active = TRUE
- *   - technician is qualified: row exists in technician_skills (user_id, ticket.category_id)
- *     If not, show error "Add the qualification first" with link to users/skills.php
- *
- * Then: UPDATE tickets SET assigned_to = ?
- *       INSERT ticket_updates comment "Assigned to <name>." (status fields NULL)
- *       — do both in one transaction.
+ *   - current user is Admin (checked by require_role)
+ *   - ticket exists (redirects to index if missing) and isn't already assigned to this tech
+ *   - stored procedure sp_assign_ticket(p_ticket_id, p_technician_id, p_admin_id)
+ *     validates unresolved status (BR18), active Technician role (BR4/BR17),
+ *     qualification in technician_skills (BR17), updates tickets.assigned_to, and
+ *     logs "Assigned to <name>." in ticket_updates inside one transaction.
  *
  * Query for the dropdown in view.php (qualified, active technicians + their open load):
  *   SELECT u.user_id, u.full_name, COUNT(t.ticket_id) AS open_tickets
@@ -32,14 +29,10 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 verify_csrf();
 
-$ticketId = (int)($_POST['ticket_id'] ?? 0);
+$ticketId     = (int)($_POST['ticket_id'] ?? 0);
 $technicianId = (int)($_POST['technician_id'] ?? 0);
 
-$sql = "SELECT t.ticket_id, t.status, t.category_id, t.assigned_to
-        FROM tickets t
-        WHERE ticket_id = ?";
-
-$stmt = db()->prepare($sql);
+$stmt = db()->prepare('SELECT ticket_id, assigned_to FROM tickets WHERE ticket_id = ?');
 $stmt->execute([$ticketId]);
 $ticket = $stmt->fetch();
 
@@ -47,63 +40,27 @@ if (!$ticket) {
     redirect(BASE_URL . '/tickets/index.php');
 }
 
-if ($ticket['status'] === 'Resolved') {
-    flash('danger', 'Resolved tickets cannot be assigned');
+if ($technicianId > 0 && (int)$ticket['assigned_to'] === $technicianId) {
+    flash('info', 'This technician is already assigned to this ticket.');
     redirect(BASE_URL . '/tickets/view.php?id=' . $ticketId);
 }
 
-$sql = "SELECT u.user_id, u.full_name
-        FROM users u
-        WHERE user_id = ? AND role = 'Technician' AND is_active = TRUE";
-
-$stmt = db()->prepare($sql);
-$stmt->execute([$technicianId]);
-$tech = $stmt->fetch();
-
-if (!$tech) {
-    flash('danger', 'Inactive or invalid technician');
-    redirect(BASE_URL . '/tickets/view.php?id=' . $ticketId);
-}
-
-$sql = "SELECT *
-        FROM technician_skills
-        WHERE user_id = ? AND category_id = ?";
-
-$stmt = db()->prepare($sql);
-$stmt->execute([$technicianId, $ticket['category_id']]);
-
-if (!$stmt->fetch()) {
-    flash('danger', 'Technician is not qualified. Add the qualification first in Skills');
-    redirect(BASE_URL . '/tickets/view.php?id=' . $ticketId);
-}
-
-if ((int)$ticket['assigned_to'] === $technicianId) {
-    flash('info', $tech['full_name'] . ' is already assigned to this ticket.');
-    redirect(BASE_URL . '/tickets/view.php?id=' . $ticketId);
-}
-
-db()->beginTransaction();
 try {
-    $sql = "UPDATE tickets SET assigned_to = ? WHERE ticket_id = ?";
-    $stmt = db()->prepare($sql);
-    $stmt->execute([$technicianId, $ticketId]);
+    $stmt = db()->prepare('CALL sp_assign_ticket(?, ?, ?)');
+    $stmt->execute([$ticketId, $technicianId, (int)current_user()['user_id']]);
+    $assigned = $stmt->fetch();
+    $stmt->closeCursor();
 
-    $sql = "INSERT INTO ticket_updates (ticket_id, user_id, old_status, new_status, comment)
-        VALUES (?, ?, NULL, NULL, ?)";
-
-    $stmt = db()->prepare($sql);
-    $stmt->execute([$ticketId, current_user()['user_id'], 'Assigned to ' . $tech['full_name'] . '.']);
-    db()->commit();
-    flash('success', 'Assigned to ' . $tech['full_name']);
-} catch (Throwable $e) {
-    if (db()->inTransaction()) {
-        db()->rollBack();
+    $techName = $assigned['assigned_to'] ?? 'technician';
+    flash('success', 'Assigned to ' . $techName . '.');
+} catch (PDOException $e) {
+    if ($e->getCode() === '45000') {
+        flash('danger', $e->errorInfo[2] ?? 'Unable to assign technician.');
+    } else {
+        error_log($e->getMessage());
+        flash('danger', 'Unable to assign technician right now. Please try again.');
     }
-    error_log($e->getMessage());
-    flash('danger', 'Unable to assign technician right now. Please try again.');
 }
-
-
 
 redirect(BASE_URL . '/tickets/view.php?id=' . $ticketId);
 

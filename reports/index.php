@@ -87,6 +87,37 @@ WHERE t.status = 'Resolved'
 ORDER BY resolution_hours DESC
 SQL);
 
+// R6. Equipment Watchlist (UNION)
+$watchlist = $runReport(<<<'SQL'
+SELECT equipment_id, equipment_type, brand, model, serial_number, status, warranty_expiry
+FROM equipment
+WHERE status = 'Under Repair'
+UNION
+SELECT equipment_id, equipment_type, brand, model, serial_number, status, warranty_expiry
+FROM equipment
+WHERE warranty_expiry < CURDATE()
+  AND status <> 'Retired'
+ORDER BY equipment_id
+SQL);
+
+// R7. Recurring Equipment with Expired Warranty (EXCEPT)
+$recurringExpired = $runReport(<<<'SQL'
+SELECT e.equipment_id, e.equipment_type, e.brand, e.model, e.serial_number, e.warranty_expiry
+FROM equipment e
+WHERE e.equipment_id IN (
+    SELECT t.equipment_id
+    FROM tickets t
+    WHERE t.equipment_id IS NOT NULL
+      AND t.created_at >= NOW() - INTERVAL 90 DAY
+    GROUP BY t.equipment_id
+    HAVING COUNT(*) >= 3
+    EXCEPT
+    SELECT e2.equipment_id
+    FROM equipment e2
+    WHERE e2.warranty_expiry >= CURDATE()
+)
+SQL);
+
 $pageTitle = 'Reports';
 require __DIR__ . '/../includes/header.php';
 ?>
@@ -148,6 +179,17 @@ require __DIR__ . '/../includes/header.php';
                 type="button"
                 role="tab">
             <i class="bi bi-hourglass-split me-1"></i> Slower than Average
+        </button>
+    </li>
+
+    <li class="nav-item" role="presentation">
+        <button class="nav-link"
+                id="watchlist-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#watchlist-report"
+                type="button"
+                role="tab">
+            <i class="bi bi-exclamation-diamond me-1"></i> Equipment Watchlist
         </button>
     </li>
 
@@ -359,13 +401,13 @@ require __DIR__ . '/../includes/header.php';
         <div class="mb-3">
             <h2 class="h5 mb-1">Recurring Equipment Issues</h2>
             <p class="text-muted small mb-0">
-                Equipment with at least three tickets in the last 90 days and an active warranty.
+                Equipment with three or more tickets in the last 90 days, split by warranty coverage (BR15).
             </p>
         </div>
 
-        <div class="card">
+        <div class="card mb-4">
             <div class="card-header bg-white py-3">
-                <strong>Equipment Requiring Attention</strong>
+                <strong>Under Warranty — Claim Candidates (INTERSECT)</strong>
                 <span class="text-muted small ms-1">(<?= count($recurring) ?> records)</span>
             </div>
 
@@ -388,7 +430,7 @@ require __DIR__ . '/../includes/header.php';
                             <td colspan="6">
                                 <div class="report-empty">
                                     <i class="bi bi-check-circle fs-2 d-block mb-2"></i>
-                                    No recurring equipment issues found.
+                                    No recurring under-warranty equipment issues found.
                                 </div>
                             </td>
                         </tr>
@@ -405,6 +447,61 @@ require __DIR__ . '/../includes/header.php';
                                 </td>
                                 <td><code><?= e($row['serial_number']) ?></code></td>
                                 <td><?= e(format_date($row['warranty_expiry'])) ?></td>
+                            </tr>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header bg-white py-3">
+                <strong>Warranty Expired — Replacement Candidates (EXCEPT)</strong>
+                <span class="text-muted small ms-1">(<?= count($recurringExpired) ?> records)</span>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover report-table mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Equipment ID</th>
+                            <th>Type</th>
+                            <th>Brand</th>
+                            <th>Model</th>
+                            <th>Serial Number</th>
+                            <th>Warranty Expiry</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                    <?php if (empty($recurringExpired)): ?>
+                        <tr>
+                            <td colspan="6">
+                                <div class="report-empty">
+                                    <i class="bi bi-check-circle fs-2 d-block mb-2"></i>
+                                    No out-of-warranty recurring equipment issues found.
+                                </div>
+                            </td>
+                        </tr>
+                    <?php else: ?>
+                        <?php foreach ($recurringExpired as $row): ?>
+                            <tr>
+                                <td>#<?= (int)$row['equipment_id'] ?></td>
+                                <td><?= e($row['equipment_type']) ?></td>
+                                <td><?= e($row['brand']) ?></td>
+                                <td>
+                                    <a href="<?= BASE_URL ?>/equipment/view.php?id=<?= (int)$row['equipment_id'] ?>">
+                                        <?= e($row['model']) ?>
+                                    </a>
+                                </td>
+                                <td><code><?= e($row['serial_number']) ?></code></td>
+                                <td>
+                                    <?= e(format_date($row['warranty_expiry'])) ?>
+                                    <?php if (!empty($row['warranty_expiry'])): ?>
+                                        <span class="badge text-bg-danger ms-1">Expired</span>
+                                    <?php endif; ?>
+                                </td>
                             </tr>
                         <?php endforeach; ?>
                     <?php endif; ?>
@@ -464,6 +561,85 @@ require __DIR__ . '/../includes/header.php';
                                     <span class="badge text-bg-warning">
                                         <?= number_format((float) $row['resolution_hours'], 2) ?> hours
                                     </span>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- TAB 5: EQUIPMENT WATCHLIST -->
+    <div class="tab-pane fade" id="watchlist-report" role="tabpanel" aria-labelledby="watchlist-tab">
+
+        <div class="mb-3">
+            <h2 class="h5 mb-1">Equipment Watchlist</h2>
+            <p class="text-muted small mb-0">
+                Active (non-retired) equipment currently Under Repair or with an expired warranty (UNION).
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-header bg-white py-3">
+                <strong>Equipment Needing Attention</strong>
+                <span class="text-muted small ms-1">(<?= count($watchlist) ?> records)</span>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover report-table mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Equipment ID</th>
+                            <th>Type</th>
+                            <th>Brand</th>
+                            <th>Model</th>
+                            <th>Serial Number</th>
+                            <th>Status</th>
+                            <th>Warranty Expiry</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                    <?php if (empty($watchlist)): ?>
+                        <tr>
+                            <td colspan="7">
+                                <div class="report-empty">
+                                    <i class="bi bi-check-circle fs-2 d-block mb-2"></i>
+                                    No equipment currently requires attention.
+                                </div>
+                            </td>
+                        </tr>
+                    <?php else: ?>
+                        <?php
+                            $todayStr = date('Y-m-d');
+                        ?>
+                        <?php foreach ($watchlist as $row): ?>
+                            <?php
+                                $isExpired = !empty($row['warranty_expiry']) && $row['warranty_expiry'] < $todayStr;
+                            ?>
+                            <tr>
+                                <td>#<?= (int)$row['equipment_id'] ?></td>
+                                <td><?= e($row['equipment_type']) ?></td>
+                                <td><?= e($row['brand']) ?></td>
+                                <td>
+                                    <a href="<?= BASE_URL ?>/equipment/view.php?id=<?= (int)$row['equipment_id'] ?>">
+                                        <?= e($row['model']) ?>
+                                    </a>
+                                </td>
+                                <td><code><?= e($row['serial_number']) ?></code></td>
+                                <td>
+                                    <span class="badge <?= equipment_badge($row['status']) ?>">
+                                        <?= e($row['status']) ?>
+                                    </span>
+                                </td>
+                                <td>
+                                    <?= e(format_date($row['warranty_expiry'])) ?>
+                                    <?php if ($isExpired): ?>
+                                        <span class="badge text-bg-danger ms-1">Expired</span>
+                                    <?php endif; ?>
                                 </td>
                             </tr>
                         <?php endforeach; ?>

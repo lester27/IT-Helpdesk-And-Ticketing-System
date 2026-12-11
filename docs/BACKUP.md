@@ -20,6 +20,7 @@ A full logical dump of `it_helpdesk` captures:
 - All primary keys, foreign keys, `UNIQUE`, `CHECK`, and secondary indexes
 - The **`trg_tickets_bi`** `BEFORE INSERT` trigger (BR11)
 - The **`v_ticket_sla`** SLA view (BR12)
+- The **`sp_assign_ticket`** and **`sp_update_ticket_status`** stored procedures (BR16–BR18)
 
 > **Not included in a database-level dump:** MySQL user accounts and grants (`helpdesk_app` from `database/04_security.sql`) live in the `mysql` system database. See [Section 5](#5-re-applying-application-user-grants-04_securitysql).
 
@@ -87,11 +88,11 @@ $file = "C:\backups\it_helpdesk\it_helpdesk_backup.sql"
 # 1. Confirm file exists and is non-empty
 Get-Item $file | Select-Object Name, Length, LastWriteTime
 
-# 2. Confirm schema, trigger, view, and dump completion footer are present
-Select-String -Path $file -Pattern "CREATE TABLE|trg_tickets_bi|v_ticket_sla|Dump completed"
+# 2. Confirm schema, trigger, view, stored procedures, and dump completion footer are present
+Select-String -Path $file -Pattern "CREATE TABLE|trg_tickets_bi|v_ticket_sla|sp_assign_ticket|sp_update_ticket_status|Dump completed"
 ```
 
-You should see all 8 `CREATE TABLE` statements, `trg_tickets_bi`, `v_ticket_sla`, and `-- Dump completed on ...` at the bottom of the file.
+You should see all 8 `CREATE TABLE` statements, `trg_tickets_bi`, `v_ticket_sla`, `sp_assign_ticket`, `sp_update_ticket_status`, and `-- Dump completed on ...` at the bottom of the file.
 
 ### Safe dry-run restore test (without touching live `it_helpdesk`)
 
@@ -146,6 +147,7 @@ Run these checks immediately after restoring:
 & "C:\xampp\mysql\bin\mysql.exe" -h 127.0.0.1 -P 3306 -u root it_helpdesk -e "
 SHOW FULL TABLES;
 SHOW TRIGGERS;
+SHOW PROCEDURE STATUS WHERE Db = 'it_helpdesk';
 SELECT
     (SELECT COUNT(*) FROM departments)       AS departments,
     (SELECT COUNT(*) FROM users)             AS users,
@@ -160,6 +162,7 @@ SELECT sla_state, COUNT(*) AS cnt FROM v_ticket_sla GROUP BY sla_state;
 Confirm:
 - `SHOW FULL TABLES` lists **8 `BASE TABLE`** entries plus **`v_ticket_sla` (`VIEW`)**.
 - `SHOW TRIGGERS` lists **`trg_tickets_bi`** (`BEFORE INSERT` on `tickets`).
+- `SHOW PROCEDURE STATUS WHERE Db = 'it_helpdesk'` lists **`sp_assign_ticket`** and **`sp_update_ticket_status`**.
 - Row counts and `v_ticket_sla` query execute without errors.
 
 ---

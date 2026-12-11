@@ -4,9 +4,12 @@
 --
 -- Target: MySQL 8.0.31+  or  MariaDB 10.4+ (XAMPP default)
 -- Run order: 01_schema.sql -> 02_seed.sql -> 03_reports.sql (optional)
--- Re-running this file DROPS and recreates the whole database.
+--            -> 04_security.sql (optional least-privilege app user)
+-- Re-running this file DROPS and recreates the whole database (tables, trigger, view, stored procedures).
 -- Source of truth: docs/project-paper.md (Data Dictionary) and docs/erd.png
 -- =====================================================================
+
+SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 DROP DATABASE IF EXISTS it_helpdesk;
 CREATE DATABASE it_helpdesk CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -203,4 +206,131 @@ SELECT
         TIMESTAMPDIFF(MINUTE, t.due_at, COALESCE(t.resolved_at, NOW())) / 60
     ), 2) AS overdue_hours
 FROM tickets t;
+
+-- ---------------------------------------------------------------------
+-- STORED PROCEDURES — BR16, BR17, BR18
+-- ---------------------------------------------------------------------
+DELIMITER $$
+
+-- BR17 & BR18: Assign a ticket to an active, qualified technician in one transaction
+CREATE PROCEDURE sp_assign_ticket(
+    IN p_ticket_id     INT,
+    IN p_technician_id INT,
+    IN p_admin_id      INT
+)
+BEGIN
+    DECLARE v_status      VARCHAR(20);
+    DECLARE v_category_id INT;
+    DECLARE v_tech_name   VARCHAR(100);
+    DECLARE v_qualified   INT DEFAULT 0;
+
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        ROLLBACK;
+        RESIGNAL;
+    END;
+
+    SELECT status, category_id
+      INTO v_status, v_category_id
+      FROM tickets
+     WHERE ticket_id = p_ticket_id;
+
+    IF v_status IS NULL THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Ticket not found.';
+    END IF;
+    IF v_status = 'Resolved' THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Resolved tickets cannot be assigned.';
+    END IF;
+
+    SELECT full_name INTO v_tech_name
+      FROM users
+     WHERE user_id = p_technician_id
+       AND role = 'Technician'
+       AND is_active = TRUE;
+
+    IF v_tech_name IS NULL THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Technician must be active and have the Technician role.';
+    END IF;
+
+    SELECT COUNT(*) INTO v_qualified
+      FROM technician_skills
+     WHERE user_id = p_technician_id
+       AND category_id = v_category_id;
+
+    IF v_qualified = 0 THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Technician is not qualified for this ticket category.';
+    END IF;
+
+    START TRANSACTION;
+        UPDATE tickets
+           SET assigned_to = p_technician_id
+         WHERE ticket_id = p_ticket_id;
+
+        INSERT INTO ticket_updates (ticket_id, user_id, old_status, new_status, comment)
+        VALUES (p_ticket_id, p_admin_id, NULL, NULL, CONCAT('Assigned to ', v_tech_name, '.'));
+    COMMIT;
+
+    SELECT t.ticket_id, t.title, t.status, u.full_name AS assigned_to
+      FROM tickets t
+      INNER JOIN users u ON u.user_id = t.assigned_to
+     WHERE t.ticket_id = p_ticket_id;
+END$$
+
+-- BR16 & BR18: Advance ticket status (Open -> In Progress -> Resolved) and log history
+CREATE PROCEDURE sp_update_ticket_status(
+    IN p_ticket_id  INT,
+    IN p_user_id    INT,
+    IN p_new_status VARCHAR(20),
+    IN p_comment    TEXT
+)
+BEGIN
+    DECLARE v_old_status VARCHAR(20);
+
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        ROLLBACK;
+        RESIGNAL;
+    END;
+
+    SELECT status INTO v_old_status
+      FROM tickets
+     WHERE ticket_id = p_ticket_id;
+
+    IF v_old_status IS NULL THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Ticket not found.';
+    END IF;
+    IF v_old_status = 'Resolved' THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Resolved tickets cannot be updated.';
+    END IF;
+
+    IF NOT (
+        (v_old_status = 'Open'        AND p_new_status = 'In Progress') OR
+        (v_old_status = 'In Progress' AND p_new_status = 'Resolved')
+    ) THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Invalid status transition. Status must move Open -> In Progress -> Resolved.';
+    END IF;
+
+    START TRANSACTION;
+        IF p_new_status = 'Resolved' THEN
+            UPDATE tickets
+               SET status = p_new_status,
+                   resolved_at = NOW()
+             WHERE ticket_id = p_ticket_id;
+        ELSE
+            UPDATE tickets
+               SET status = p_new_status
+             WHERE ticket_id = p_ticket_id;
+        END IF;
+
+        INSERT INTO ticket_updates (ticket_id, user_id, old_status, new_status, comment)
+        VALUES (p_ticket_id, p_user_id, v_old_status, p_new_status, NULLIF(TRIM(p_comment), ''));
+    COMMIT;
+
+    SELECT ticket_id, title, status, resolved_at
+      FROM tickets
+     WHERE ticket_id = p_ticket_id;
+END$$
+
+DELIMITER ;
 

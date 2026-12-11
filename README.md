@@ -15,7 +15,7 @@ A web-based helpdesk where:
 - **Technicians** work on tickets assigned to them, change their status and leave comments.
 - **Admins** assign tickets to qualified technicians, manage users and equipment, and view reports (SLA, workload, recurring equipment problems, slow tickets).
 
-The database enforces data rules (keys, constraints, a due-date **trigger**, and an SLA **view**). The PHP application enforces workflow rules (status order, who can assign, locking resolved tickets). See [docs/project-paper.md](docs/project-paper.md) for the full design and business rules.
+The database enforces data rules and core workflow rules (keys, constraints, a due-date **trigger**, an SLA **view**, and **stored procedures**). The PHP application enforces role permissions, UI locks, comment history rules, and retired-equipment custody checks. See [docs/project-paper.md](docs/project-paper.md) for the full design and business rules.
 
 ## Tech stack
 
@@ -37,7 +37,7 @@ The database enforces data rules (keys, constraints, a due-date **trigger**, and
    git clone <repo-url> IT-Helpdesk-DBA-Final-Project
    ```
 3. Create the database. In phpMyAdmin (http://localhost/phpmyadmin) → **Import**, run in order:
-   1. `database/01_schema.sql` — creates `it_helpdesk`, tables, trigger, view
+   1. `database/01_schema.sql` — creates `it_helpdesk`, tables, trigger, view, stored procedures
    2. `database/02_seed.sql` — sample data
    3. *(Optional)* `database/04_security.sql` — creates least-privilege `helpdesk_app` MySQL user
 
@@ -99,12 +99,12 @@ The database enforces data rules (keys, constraints, a due-date **trigger**, and
 
 ## Business rules quick reference
 
-| Enforced by **database** | Enforced by **PHP app** |
+| Enforced by **database** | Enforced by **stored procedures + PHP app** |
 |---|---|
-| BR1–BR4 users/departments (CHECK, FK, UNIQUE, RESTRICT) | BR16 status order Open → In Progress → Resolved |
-| BR5 technician qualifications (composite PK on `technician_skills`) |  |
-| BR6–BR9 tickets (NOT NULL, FK, CHECK, DEFAULT) | BR17 only Admin assigns, only to active + qualified tech |
-| BR10–BR11 due date (`trg_tickets_bi`) | BR18 resolved tickets are read-only |
-| BR12 SLA state (`v_ticket_sla`) | BR19 retired equipment can't be assigned/linked |
+| BR1–BR4 users/departments (CHECK, FK, UNIQUE, RESTRICT) | BR16 status order Open → In Progress → Resolved (`sp_update_ticket_status` + PHP) |
+| BR5 technician qualifications (composite PK on `technician_skills`) | BR17 only Admin assigns, only to active + qualified tech (`sp_assign_ticket` + PHP) |
+| BR6–BR9 tickets (NOT NULL, FK, CHECK, DEFAULT) | BR18 resolved tickets are read-only (`sp_update_ticket_status` / `sp_assign_ticket` + PHP) |
+| BR10–BR11 due date (`trg_tickets_bi`) | BR19 retired equipment can't be assigned/linked (PHP app) |
+| BR12 SLA state (`v_ticket_sla`) | |
 | BR13–BR15 equipment + recurring report | |
 

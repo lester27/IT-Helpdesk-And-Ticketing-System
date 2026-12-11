@@ -20,3 +20,9 @@ Issues in `project-paper.md` and the source `.docx`. The repo (SQL, PHP comments
   - Seeded priority hours (Low 72, Medium 48, High 24, Urgent 4).
   - Least-privilege `helpdesk_app` account (`database/04_security.sql`) and `mysqldump` backup/restore guide (`docs/BACKUP.md`).
 - **Mirror these notes into the source docx.**
+
+## 5. Stored procedures, UNION/EXCEPT & defense-in-depth alignment
+- [x] Merged the **Problem Statements with Code and Output** section into `docs/project-paper.md` (covering JOINs, `INTERSECT`, `UNION`, `EXCEPT`, subqueries, `sp_assign_ticket`, `sp_update_ticket_status`, `trg_tickets_bi`, and `v_ticket_sla`) and removed the duplicate `IT Helpdesk _ Ticketing System for a Small Company.md` export.
+- [x] Updated **Core Database Features**, **Scope and Limitations**, and **Business Rules (BR16–BR18)** in `docs/project-paper.md` so they accurately reflect defense-in-depth: stored procedures enforce workflow transitions, active/qualified technician assignment, and resolved locks in MySQL alongside PHP role/session guards and BR19.
+- [x] Added narrow `EXECUTE` grants on `sp_assign_ticket` and `sp_update_ticket_status` in `database/04_security.sql` and documented them in **Implementation and Technical Notes**.
+- **Mirror the Core Database Features, Scope, and BR16–BR18 wording updates into the source docx (so lines 1–249 of the docx match the stored procedures added in Problem Statements).**
