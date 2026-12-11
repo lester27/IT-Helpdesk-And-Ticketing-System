@@ -10,9 +10,11 @@
 --   - SELECT, INSERT, UPDATE on it_helpdesk.* (all tables and v_ticket_sla)
 --   - DELETE ONLY on it_helpdesk.technician_skills
 --     (required by users/skills.php when an Admin removes a qualification)
+--   - EXECUTE ONLY on sp_assign_ticket and sp_update_ticket_status
+--     (required by tickets/assign.php and tickets/update.php)
 --   - NO DELETE on users, departments, categories, priorities, equipment,
 --     tickets, or ticket_updates (reinforces BR4 / soft-delete in DB grants)
---   - NO DROP, ALTER, CREATE, INDEX, TRIGGER, or GRANT OPTION anywhere
+--   - NO DROP, ALTER, CREATE, CREATE ROUTINE, ALTER ROUTINE, INDEX, TRIGGER, or GRANT OPTION anywhere
 --
 -- Why views and triggers still work:
 --   v_ticket_sla and trg_tickets_bi execute in DEFINER security context
@@ -40,6 +42,12 @@ GRANT SELECT, INSERT, UPDATE ON it_helpdesk.* TO 'helpdesk_app'@'127.0.0.1';
 -- Narrow table-level DELETE solely for managing the technician_skills junction
 GRANT DELETE ON it_helpdesk.technician_skills TO 'helpdesk_app'@'localhost';
 GRANT DELETE ON it_helpdesk.technician_skills TO 'helpdesk_app'@'127.0.0.1';
+
+-- Narrow procedure-level EXECUTE solely for ticket workflow stored procedures (BR16–BR18)
+GRANT EXECUTE ON PROCEDURE it_helpdesk.sp_assign_ticket TO 'helpdesk_app'@'localhost';
+GRANT EXECUTE ON PROCEDURE it_helpdesk.sp_assign_ticket TO 'helpdesk_app'@'127.0.0.1';
+GRANT EXECUTE ON PROCEDURE it_helpdesk.sp_update_ticket_status TO 'helpdesk_app'@'localhost';
+GRANT EXECUTE ON PROCEDURE it_helpdesk.sp_update_ticket_status TO 'helpdesk_app'@'127.0.0.1';
 
 FLUSH PRIVILEGES;
 
