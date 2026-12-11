@@ -66,16 +66,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Validation
     if ($fullName === '') {
         $errors[] = 'Full name is required.';
+    } elseif (mb_strlen($fullName) > 100) {
+        $errors[] = 'Full name must be 100 characters or fewer.';
     }
 
     if ($username === '') {
         $errors[] = 'Username is required.';
+    } elseif (mb_strlen($username) > 50) {
+        $errors[] = 'Username must be 50 characters or fewer.';
     } elseif (!preg_match('/^[a-zA-Z0-9._-]+$/', $username)) {
-        $errors[] = 'Username may only contain letters, numbers, dots, dashes, and underscores.';
+        $errors[] = 'Username may only contain letters, numbers, dots, underscores, and hyphens.';
     }
 
     if ($email === '') {
         $errors[] = 'Email address is required.';
+    } elseif (mb_strlen($email) > 100) {
+        $errors[] = 'Email address must be 100 characters or fewer.';
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $errors[] = 'Please enter a valid email address.';
     }
@@ -152,7 +158,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $errors[] = 'A user with this username or email already exists.';
                 }
             } else {
-                $errors[] = 'An unexpected database error occurred: ' . $e->getMessage();
+                error_log($e->getMessage());
+                $errors[] = 'An unexpected database error occurred. Please try again.';
             }
         }
     }
@@ -162,6 +169,7 @@ $pageTitle = $isEdit ? 'Edit User' : 'Add User';
 require __DIR__ . '/../includes/header.php';
 ?>
 
+<div class="form-page">
 <div class="row justify-content-center">
     <div class="col-lg-7 col-md-9">
         <div class="d-flex justify-content-between align-items-center mb-3">
@@ -189,19 +197,19 @@ require __DIR__ . '/../includes/header.php';
 
                     <div class="mb-3">
                         <label class="form-label" for="full_name">Full Name <span class="text-danger">*</span></label>
-                        <input class="form-control" id="full_name" name="full_name" value="<?= e($user['full_name']) ?>" required autofocus>
+                        <input class="form-control" id="full_name" name="full_name" maxlength="100" value="<?= e($user['full_name']) ?>" required autofocus>
                     </div>
 
                     <div class="row">
                         <div class="col-md-6 mb-3">
                             <label class="form-label" for="username">Username <span class="text-danger">*</span></label>
-                            <input class="form-control" id="username" name="username" value="<?= e($user['username']) ?>" required>
-                            <div class="form-text">Must be unique. Letters, numbers, dots, and hyphens.</div>
+                            <input class="form-control" id="username" name="username" maxlength="50" value="<?= e($user['username']) ?>" required>
+                            <div class="form-text">Must be unique. Letters, numbers, dots, underscores, and hyphens.</div>
                         </div>
 
                         <div class="col-md-6 mb-3">
                             <label class="form-label" for="email">Email Address <span class="text-danger">*</span></label>
-                            <input class="form-control" id="email" name="email" type="email" value="<?= e($user['email']) ?>" required>
+                            <input class="form-control" id="email" name="email" type="email" maxlength="100" value="<?= e($user['email']) ?>" required>
                             <div class="form-text">Must be unique. Used for system notifications.</div>
                         </div>
                     </div>
@@ -249,6 +257,7 @@ require __DIR__ . '/../includes/header.php';
             </div>
         </div>
     </div>
+</div>
 </div>
 
 <?php require __DIR__ . '/../includes/footer.php'; ?>

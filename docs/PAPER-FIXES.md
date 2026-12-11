@@ -1,19 +1,22 @@
 # Paper Fixes
 
-Issues still open in `project-paper.md` after the latest update. The repo (SQL, PHP comments, docs) already uses the **new BR numbering**: BR1–BR15 in the database, BR16–BR19 in the application.
+Issues in `project-paper.md` and the source `.docx`. The repo (SQL, PHP comments, docs) already uses the **new BR numbering**: BR1–BR15 in the database, BR16–BR19 in the application.
 
 ## 1. BR references in the data dictionary
-Fixed in `docs/project-paper.md` (equipment rows now cite BR13 and BR14). **Mirror this in the source docx.**
+- [x] Fixed in `docs/project-paper.md` (equipment rows now cite BR13 and BR14). **Mirror this in the source docx.**
 
 ## 2. Missing ERD
-- The "Entity Relationship Diagram" heading is empty in the MD export. Insert `docs/erd.png` (in the docx).
+- [x] Added `![Entity Relationship Diagram](erd.png)` under `# Entity Relationship Diagram` in `docs/project-paper.md`. **Insert `docs/erd.png` in the source docx.**
 
-## 3. Wording
-- Purpose sentence "Building the database is not required yet" was replaced in the MD. **Mirror this in the docx.**
-- BR12 says "met" but the view returns "Met". Keep the capitalization consistent.
-- The stray empty `####` headings around the BR5 table were removed in the MD. Delete them in the docx too.
+## 3. Wording & formatting
+- [x] Purpose sentence "Building the database is not required yet" replaced in `docs/project-paper.md`. **Mirror this in the source docx.**
+- [x] Fixed BR12 capitalization (`met` → `Met`) in `docs/project-paper.md` to match `v_ticket_sla`. **Mirror this in the source docx.**
+- [x] Removed stray empty `##` headings and updated `technician_skills (new)` → `technician_skills (junction)` in `docs/project-paper.md`. **Mirror this in the source docx.**
 
-## 4. Technical notes worth adding to the paper
-- `INTERSECT` needs MySQL **8.0.31+** or MariaDB **10.3+**. XAMPP ships MariaDB, which supports it.
-- `CHECK` constraints are enforced only on MySQL 8.0.16+ / MariaDB 10.2+.
-- Priority hours used in the seed: Low 72, Medium 48, High 24, Urgent 4. Confirm as a team.
+## 4. Technical notes added to the paper
+- [x] Added `# Implementation and Technical Notes` to `docs/project-paper.md` covering:
+  - `INTERSECT` requiring MySQL **8.0.31+** or MariaDB **10.3+** (supported by XAMPP MariaDB).
+  - `CHECK` constraints enforced on MySQL **8.0.16+** / MariaDB **10.2+**.
+  - Seeded priority hours (Low 72, Medium 48, High 24, Urgent 4).
+  - Least-privilege `helpdesk_app` account (`database/04_security.sql`) and `mysqldump` backup/restore guide (`docs/BACKUP.md`).
+- **Mirror these notes into the source docx.**

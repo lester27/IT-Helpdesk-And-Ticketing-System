@@ -67,22 +67,11 @@ if ($exp === null) {
     $warrantyLabel = 'Under warranty';        $warrantyClass = 'text-bg-success';
 }
 
-if (!function_exists('equipment_badge')) {
-    function equipment_badge(string $status): string
-    {
-        return match ($status) {
-            'In Stock'     => 'text-bg-success',
-            'Assigned'     => 'text-bg-primary',
-            'Under Repair' => 'text-bg-warning',
-            'Retired'      => 'text-bg-secondary',
-            default        => 'text-bg-light',
-        };
-    }
-}
-
 $pageTitle = 'Equipment #' . $id;
 require __DIR__ . '/../includes/header.php';
 ?>
+
+<div class="equipment-view-page">
 
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h1 class="h3 mb-0">
@@ -120,7 +109,7 @@ require __DIR__ . '/../includes/header.php';
 
             <dt class="col-sm-3">Warranty</dt>
             <dd class="col-sm-9">
-                <?= $exp ? e($exp->format('Y-m-d')) . ' ' : '' ?>
+                <?= $exp ? e(format_date($eq['warranty_expiry'])) . ' ' : '' ?>
                 <span class="badge <?= $warrantyClass ?>"><?= e($warrantyLabel) ?></span>
             </dd>
 
@@ -164,12 +153,14 @@ require __DIR__ . '/../includes/header.php';
                     <td><span class="badge <?= status_badge($t['status']) ?>"><?= e($t['status']) ?></span></td>
                     <td><span class="badge <?= sla_badge($t['sla_state']) ?>"><?= e($t['sla_state']) ?></span></td>
                     <td><?= $t['assignee_name'] ? e($t['assignee_name']) : '<span class="text-muted">Unassigned</span>' ?></td>
-                    <td><?= e(date('Y-m-d H:i', strtotime($t['created_at']))) ?></td>
+                    <td><?= e(format_datetime($t['created_at'])) ?></td>
                 </tr>
             <?php endforeach; ?>
             </tbody>
         </table>
     </div>
+</div>
+
 </div>
 
 <?php require __DIR__ . '/../includes/footer.php'; ?>

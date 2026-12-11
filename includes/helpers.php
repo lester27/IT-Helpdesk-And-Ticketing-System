@@ -4,9 +4,38 @@
  * OWNER: Lester. Add helpers here instead of copy-pasting into pages.
  */
 
-// Change if the project folder in htdocs has a different name.
-// e.g. http://localhost/IT-Helpdesk-DBA-Final-Project
-define('BASE_URL', '/IT-Helpdesk-And-Ticketing-System');
+// Default fallback folder name in htdocs: http://localhost/IT-Helpdesk-DBA-Final-Project
+/** Detect the web base path automatically; falls back to '/IT-Helpdesk-DBA-Final-Project'. */
+function detect_base_url(): string
+{
+    $fallback    = '/IT-Helpdesk-DBA-Final-Project';
+    $projectRoot = realpath(dirname(__DIR__));
+    $scriptFile  = !empty($_SERVER['SCRIPT_FILENAME']) ? realpath($_SERVER['SCRIPT_FILENAME']) : false;
+    $scriptName  = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '');
+
+    if ($projectRoot === false || $scriptFile === false || $scriptName === '') {
+        return $fallback;
+    }
+
+    $projectRoot = rtrim(str_replace('\\', '/', $projectRoot), '/');
+    $scriptFile  = str_replace('\\', '/', $scriptFile);
+
+    if (stripos($scriptFile, $projectRoot . '/') !== 0) {
+        return $fallback;
+    }
+
+    $relScript = substr($scriptFile, strlen($projectRoot));
+    $relLen    = strlen($relScript);
+    if ($relLen > 0 && strlen($scriptName) >= $relLen
+        && strcasecmp(substr($scriptName, -$relLen), $relScript) === 0
+    ) {
+        return rtrim(substr($scriptName, 0, -$relLen), '/');
+    }
+
+    return $fallback;
+}
+
+define('BASE_URL', detect_base_url());
 
 // Allowed values — must match the CHECK constraints in database/01_schema.sql
 const ROLES             = ['Employee', 'Technician', 'Admin'];
@@ -66,7 +95,7 @@ function verify_csrf(): void
 }
 
 /** Bootstrap badge class for a ticket status. */
-function status_badge(string $status): string
+function status_badge(?string $status): string
 {
     return match ($status) {
         'Open'        => 'text-bg-secondary',
@@ -77,7 +106,7 @@ function status_badge(string $status): string
 }
 
 /** Bootstrap badge class for an SLA state from v_ticket_sla. */
-function sla_badge(string $state): string
+function sla_badge(?string $state): string
 {
     return match ($state) {
         'On Track' => 'text-bg-success',
@@ -86,5 +115,37 @@ function sla_badge(string $state): string
         'Met'      => 'text-bg-info',
         default    => 'text-bg-light',
     };
+}
+
+/** Bootstrap badge class for an equipment status. */
+function equipment_badge(?string $status): string
+{
+    return match ($status) {
+        'In Stock'     => 'text-bg-success',
+        'Assigned'     => 'text-bg-primary',
+        'Under Repair' => 'text-bg-warning',
+        'Retired'      => 'text-bg-secondary',
+        default        => 'text-bg-light',
+    };
+}
+
+/** Format a DATE value (e.g. warranty_expiry) without a time component. */
+function format_date(?string $value): string
+{
+    if (empty($value)) {
+        return '—';
+    }
+    $ts = strtotime($value);
+    return $ts !== false ? date('M d, Y', $ts) : $value;
+}
+
+/** Format a DATETIME/TIMESTAMP value consistently across pages. */
+function format_datetime(?string $value): string
+{
+    if (empty($value)) {
+        return '—';
+    }
+    $ts = strtotime($value);
+    return $ts !== false ? date('M d, Y g:i A', $ts) : $value;
 }
 

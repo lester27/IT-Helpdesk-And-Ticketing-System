@@ -42,6 +42,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
     $updateStmt = db()->prepare('UPDATE users SET is_active = ? WHERE user_id = ?');
     $updateStmt->execute([$newStatus, $targetUserId]);
 
+    if ($newStatus === 0) {
+        $openTicketsStmt = db()->prepare("SELECT COUNT(*) FROM tickets WHERE assigned_to = ? AND status <> 'Resolved'");
+        $openTicketsStmt->execute([$targetUserId]);
+        $openTicketCount = (int)$openTicketsStmt->fetchColumn();
+
+        $heldEqStmt = db()->prepare('SELECT COUNT(*) FROM equipment WHERE assigned_user_id = ?');
+        $heldEqStmt->execute([$targetUserId]);
+        $heldEqCount = (int)$heldEqStmt->fetchColumn();
+
+        $reminders = [];
+        if ($openTicketCount > 0) {
+            $reminders[] = $openTicketCount . ' unresolved ticket(s) assigned';
+        }
+        if ($heldEqCount > 0) {
+            $reminders[] = $heldEqCount . ' assigned equipment item(s)';
+        }
+        if (!empty($reminders)) {
+            flash(
+                'warning',
+                'Note: "' . $targetUser['full_name'] . '" still has ' . implode(' and ', $reminders)
+                . '. Please reassign tickets or update equipment custody.'
+            );
+        }
+    }
+
     $statusLabel = $newStatus ? 'activated' : 'deactivated';
     flash('success', 'User "' . $targetUser['full_name'] . '" has been ' . $statusLabel . '.');
     redirect(BASE_URL . '/users/index.php');
@@ -186,7 +211,7 @@ require __DIR__ . '/../includes/header.php';
                                     <span class="badge text-bg-danger">Inactive</span>
                                 <?php endif; ?>
                             </td>
-                            <td class="small text-muted"><?= date('M j, Y', strtotime($user['created_at'])) ?></td>
+                            <td class="small text-muted"><?= e(format_date($user['created_at'])) ?></td>
                             <td class="text-end">
                                 <div class="dropdown">
                                     <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" title="User actions">

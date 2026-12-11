@@ -24,13 +24,13 @@ $priorities = db()->query(
      ORDER BY priority_id'
 )->fetchAll();
 
-// Load the logged-in user's non-retired equipment
+// Load the logged-in user's non-retired equipment plus shared/unassigned non-retired equipment
 $stmt = db()->prepare(
-    "SELECT equipment_id, equipment_type, brand, model, serial_number
+    "SELECT equipment_id, equipment_type, brand, model, serial_number, assigned_user_id
      FROM equipment
-     WHERE assigned_user_id = ?
+     WHERE (assigned_user_id = ? OR assigned_user_id IS NULL)
        AND status <> 'Retired'
-     ORDER BY equipment_type, brand, model"
+     ORDER BY (assigned_user_id IS NULL), equipment_type, brand, model"
 );
 $stmt->execute([$userId]);
 $equipmentList = $stmt->fetchAll();
@@ -94,14 +94,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             "SELECT equipment_id
              FROM equipment
              WHERE equipment_id = ?
-               AND assigned_user_id = ?
+               AND (assigned_user_id = ? OR assigned_user_id IS NULL)
                AND status <> 'Retired'"
         );
         $stmt->execute([(int)$equipmentId, $userId]);
         $selectedEquipment = $stmt->fetch();
 
         if (!$selectedEquipment) {
-            $errors[] = 'Please select valid equipment assigned to you.';
+            $errors[] = 'Selected equipment is retired or not available for your account (BR19).';
         }
     }
 
@@ -140,7 +140,7 @@ $pageTitle = 'New Ticket';
 require __DIR__ . '/../includes/header.php';
 ?>
 
-<div class="container py-4 new-ticket-page">
+<div class="new-ticket-page">
     
     <!-- Page Heading -->
     <div class="mb-4">
@@ -303,14 +303,15 @@ require __DIR__ . '/../includes/header.php';
                                     $equipment['equipment_type'] . ' - ' .
                                     $equipment['brand'] . ' ' .
                                     $equipment['model'] . ' (' .
-                                    $equipment['serial_number'] . ')'
+                                    $equipment['serial_number'] . ')' .
+                                    ($equipment['assigned_user_id'] === null ? ' — Shared' : '')
                                 ) ?>
                             </option>
                         <?php endforeach; ?>
                     </select>
 
                     <div class="form-text">
-                        Only equipment assigned to your account is displayed.
+                        Shows non-retired equipment assigned to you and shared office equipment.
                     </div>
                 </div>
 
@@ -340,5 +341,6 @@ require __DIR__ . '/../includes/header.php';
             </form>
         </div>
     </div>
+</div>
 
 <?php require __DIR__ . '/../includes/footer.php'; ?>

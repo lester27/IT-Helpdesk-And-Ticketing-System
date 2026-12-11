@@ -140,7 +140,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($pdo->inTransaction()) {
             $pdo->rollBack();
         }
-        flash('danger', 'Failed to update skills: ' . $e->getMessage());
+        error_log($e->getMessage());
+        flash('danger', 'Failed to update skills. Please try again.');
         redirect(BASE_URL . '/users/skills.php?id=' . $id);
     }
 }
@@ -149,6 +150,7 @@ $pageTitle = 'Technician Skills';
 require __DIR__ . '/../includes/header.php';
 ?>
 
+<div class="form-page">
 <div class="row justify-content-center">
     <div class="col-lg-7 col-md-9">
         <div class="d-flex justify-content-between align-items-center mb-3">
@@ -220,7 +222,7 @@ require __DIR__ . '/../includes/header.php';
 
                                 <?php if ($isChecked && $addedAt): ?>
                                     <span class="text-muted small">
-                                        Added <?= e(date('M j, Y', strtotime($addedAt))) ?>
+                                        Added <?= e(format_date($addedAt)) ?>
                                     </span>
                                 <?php else: ?>
                                     <span class="text-muted small">Not assigned</span>
@@ -239,6 +241,7 @@ require __DIR__ . '/../includes/header.php';
             </div>
         </form>
     </div>
+</div>
 </div>
 
 <?php require __DIR__ . '/../includes/footer.php'; ?>

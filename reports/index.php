@@ -8,26 +8,6 @@ require_once __DIR__ . '/../includes/auth.php';
 require_role(['Admin']);
 
 /**
- * Escape output safely.
- */
-$h = static function ($value): string {
-    return htmlspecialchars((string) ($value ?? ''), ENT_QUOTES, 'UTF-8');
-};
-
-/**
- * Format date values.
- */
-$formatDate = static function ($value) use ($h): string {
-    if (empty($value)) {
-        return '—';
-    }
-
-    $timestamp = strtotime($value);
-
-    return $timestamp ? date('M d, Y h:i A', $timestamp) : $h($value);
-};
-
-/**
  * Run a report query and return all rows.
  */
 $runReport = static function (string $sql): array {
@@ -110,188 +90,6 @@ SQL);
 $pageTitle = 'Reports';
 require __DIR__ . '/../includes/header.php';
 ?>
-
-<style>
-    .report-summary-card {
-        border: 1px solid var(--bs-border-color);
-        border-radius: 12px;
-        height: 100%;
-    }
-
-    .report-summary-card .card-body {
-        padding: 1.25rem;
-    }
-
-    .report-number {
-        font-size: 1.8rem;
-        font-weight: 700;
-        margin-bottom: 0;
-    }
-
-    .report-label {
-        color: var(--bs-secondary-color);
-        font-size: 0.875rem;
-    }
-
-    .report-table th {
-        white-space: nowrap;
-        font-size: 0.85rem;
-    }
-
-    .report-table td {
-        vertical-align: middle;
-    }
-
-    .report-empty {
-        padding: 2.5rem 1rem;
-        text-align: center;
-        color: var(--bs-secondary-color);
-    }
-
-    /* ========================================
-       REPORTS PAGE DESIGN
-    ======================================== */
-
-    .reports-page {
-        color: #212529;
-    }
-
-    .reports-page h1,
-    .reports-page h2 {
-        color: #0751a6;
-        font-weight: 700;
-    }
-
-    /* Report Tabs */
-    .reports-page .nav-tabs {
-        border-bottom: 1px solid #dee2e6;
-        gap: 5px;
-    }
-
-    .reports-page .nav-tabs .nav-link {
-        color: #0751a6;
-        border: 1px solid transparent;
-        border-radius: 8px 8px 0 0;
-        padding: 10px 16px;
-        font-weight: 500;
-        transition: 0.2s ease;
-    }
-
-    .reports-page .nav-tabs .nav-link:hover {
-        background-color: #edf4fc;
-        border-color: #dee2e6;
-    }
-
-    .reports-page .nav-tabs .nav-link.active {
-        color: #0751a6;
-        background-color: #ffffff;
-        border-color: #dee2e6 #dee2e6 #ffffff;
-        font-weight: 700;
-    }
-
-    /* Summary Cards */
-    .reports-page .report-summary-card {
-        border: 1px solid #e1e8f0;
-        border-radius: 12px;
-        background: #ffffff;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .reports-page .report-summary-card:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 5px 15px rgba(7, 81, 166, 0.10);
-    }
-
-    .reports-page .report-number {
-        font-size: 2rem;
-        font-weight: 700;
-    }
-
-    /* Report Tables */
-    .reports-page .card {
-        border: 1px solid #e1e8f0;
-        border-radius: 12px;
-        overflow: hidden;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-    }
-
-    .reports-page .card-header {
-        background-color: #ffffff !important;
-        border-bottom: 1px solid #e1e8f0;
-        padding: 16px 20px;
-    }
-
-    .reports-page .report-table thead th {
-        background-color: #0751a6;
-        color: #ffffff;
-        border-color: #0751a6;
-        padding: 13px 12px;
-        font-weight: 600;
-    }
-
-    .reports-page .report-table tbody td {
-        padding: 12px;
-        vertical-align: middle;
-    }
-
-    .reports-page .report-table tbody tr:hover {
-        background-color: #edf4fc;
-    }
-
-    /* Print Button */
-    .reports-page .btn-outline-secondary {
-        color: #0751a6;
-        border-color: #0751a6;
-    }
-
-    .reports-page .btn-outline-secondary:hover {
-        color: #ffffff;
-        background-color: #0751a6;
-        border-color: #0751a6;
-    }
-
-    /* Empty States */
-    .reports-page .report-empty {
-        padding: 2.5rem 1rem;
-    }
-
-    /* Mobile */
-    @media (max-width: 768px) {
-        .reports-page .nav-tabs {
-            flex-wrap: wrap;
-        }
-
-        .reports-page .nav-tabs .nav-link {
-            padding: 8px 10px;
-            font-size: 0.85rem;
-        }
-    }
-
-    @media print {
-        .sidebar,
-        .navbar,
-        .nav-tabs,
-        .no-print,
-        button {
-            display: none !important;
-        }
-
-        .tab-pane {
-            display: block !important;
-            opacity: 1 !important;
-            page-break-after: always;
-        }
-
-        .tab-content {
-            border: none !important;
-        }
-
-        body {
-            background: white !important;
-        }
-    }
-</style>
 
 <div class="reports-page">
 
@@ -395,7 +193,7 @@ require __DIR__ . '/../includes/header.php';
                 <div class="card report-summary-card">
                     <div class="card-body">
                         <p class="report-label mb-2">On Track</p>
-                        <p class="report-number text-primary">
+                        <p class="report-number text-success">
                             <?= $slaCounts['On Track'] ?>
                         </p>
                     </div>
@@ -406,7 +204,7 @@ require __DIR__ . '/../includes/header.php';
                 <div class="card report-summary-card">
                     <div class="card-body">
                         <p class="report-label mb-2">Met</p>
-                        <p class="report-number text-success">
+                        <p class="report-number text-info">
                             <?= $slaCounts['Met'] ?>
                         </p>
                     </div>
@@ -446,26 +244,25 @@ require __DIR__ . '/../includes/header.php';
                         </tr>
                     <?php else: ?>
                         <?php foreach ($sla as $row): ?>
-                            <?php
-                                $slaClass = match ($row['sla_state']) {
-                                    'Breached' => 'danger',
-                                    'At Risk' => 'warning',
-                                    'On Track' => 'primary',
-                                    'Met' => 'success',
-                                    default => 'secondary',
-                                };
-                            ?>
                             <tr>
-                                <td>#<?= $h($row['ticket_id']) ?></td>
-                                <td><?= $h($row['title']) ?></td>
-                                <td><?= $h($row['status']) ?></td>
-                                <td><?= $formatDate($row['due_at']) ?></td>
+                                <td>#<?= (int)$row['ticket_id'] ?></td>
                                 <td>
-                                    <span class="badge text-bg-<?= $slaClass ?>">
-                                        <?= $h($row['sla_state']) ?>
+                                    <a href="<?= BASE_URL ?>/tickets/view.php?id=<?= (int)$row['ticket_id'] ?>">
+                                        <?= e($row['title']) ?>
+                                    </a>
+                                </td>
+                                <td>
+                                    <span class="badge <?= status_badge($row['status']) ?>">
+                                        <?= e($row['status']) ?>
                                     </span>
                                 </td>
-                                <td><?= $h($row['overdue_hours'] ?? 0) ?></td>
+                                <td><?= e(format_datetime($row['due_at'])) ?></td>
+                                <td>
+                                    <span class="badge <?= sla_badge($row['sla_state']) ?>">
+                                        <?= e($row['sla_state']) ?>
+                                    </span>
+                                </td>
+                                <td><?= e((string)($row['overdue_hours'] ?? 0)) ?></td>
                             </tr>
                         <?php endforeach; ?>
                     <?php endif; ?>
@@ -528,8 +325,8 @@ require __DIR__ . '/../includes/header.php';
                                     : 0;
                             ?>
                             <tr>
-                                <td><?= $h($row['user_id']) ?></td>
-                                <td><?= $h($row['full_name']) ?></td>
+                                <td><?= (int)$row['user_id'] ?></td>
+                                <td><?= e($row['full_name']) ?></td>
                                 <td>
                                     <span class="badge text-bg-primary">
                                         <?= $ticketCount ?>
@@ -598,12 +395,16 @@ require __DIR__ . '/../includes/header.php';
                     <?php else: ?>
                         <?php foreach ($recurring as $row): ?>
                             <tr>
-                                <td>#<?= $h($row['equipment_id']) ?></td>
-                                <td><?= $h($row['equipment_type']) ?></td>
-                                <td><?= $h($row['brand']) ?></td>
-                                <td><?= $h($row['model']) ?></td>
-                                <td><?= $h($row['serial_number']) ?></td>
-                                <td><?= $formatDate($row['warranty_expiry']) ?></td>
+                                <td>#<?= (int)$row['equipment_id'] ?></td>
+                                <td><?= e($row['equipment_type']) ?></td>
+                                <td><?= e($row['brand']) ?></td>
+                                <td>
+                                    <a href="<?= BASE_URL ?>/equipment/view.php?id=<?= (int)$row['equipment_id'] ?>">
+                                        <?= e($row['model']) ?>
+                                    </a>
+                                </td>
+                                <td><code><?= e($row['serial_number']) ?></code></td>
+                                <td><?= e(format_date($row['warranty_expiry'])) ?></td>
                             </tr>
                         <?php endforeach; ?>
                     <?php endif; ?>
@@ -653,8 +454,12 @@ require __DIR__ . '/../includes/header.php';
                     <?php else: ?>
                         <?php foreach ($slow as $row): ?>
                             <tr>
-                                <td>#<?= $h($row['ticket_id']) ?></td>
-                                <td><?= $h($row['title']) ?></td>
+                                <td>#<?= (int)$row['ticket_id'] ?></td>
+                                <td>
+                                    <a href="<?= BASE_URL ?>/tickets/view.php?id=<?= (int)$row['ticket_id'] ?>">
+                                        <?= e($row['title']) ?>
+                                    </a>
+                                </td>
                                 <td>
                                     <span class="badge text-bg-warning">
                                         <?= number_format((float) $row['resolution_hours'], 2) ?> hours

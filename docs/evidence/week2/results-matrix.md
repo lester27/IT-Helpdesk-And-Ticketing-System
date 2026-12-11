@@ -149,7 +149,7 @@ Queries from `database/03_reports.sql` were executed against `it_helpdesk_week2_
 
 ### Waived capture
 
-These files are retained for traceability but were waived by the task owner and are intentionally not included in this PR.
+These files are retained for traceability but were waived by the task owner and are intentionally not included in this PR. *(Note: the waived `CON-004`–`CON-009` draft filenames below were superseded by the captured `CON-004`–`CON-009` constraint screenshots listed in the table above.)*
 
 | Screenshot File | Location | Test / Feature Illustrated |
 |---|---|---|

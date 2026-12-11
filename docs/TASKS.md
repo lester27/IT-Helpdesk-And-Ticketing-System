@@ -55,7 +55,7 @@ Some pages are shared. The pairs below work together:
 - [x] Backup and restore guide using `mysqldump` (`docs/BACKUP.md`)
 
 **Week 4**
-- [ ] Fix the database sections of the paper (see [PAPER-FIXES.md](PAPER-FIXES.md))
+- [x] Fix the database sections of the paper (see [PAPER-FIXES.md](PAPER-FIXES.md))
 - [ ] Help teammates with SQL questions
 
 ## Harold: Users, Skills & Equipment Records
@@ -75,31 +75,31 @@ Some pages are shared. The pairs below work together:
 
 ## Miguel: Equipment Pages, Departments & Site Layout
 **Week 1**
-- [ ] `includes/navbar.php`: highlight the current page's link (`active` class)
-- [ ] `errors/403.php` and `includes/footer.php`: final look
+- [x] `includes/navbar.php`: highlight the current page's link (`active` class)
+- [x] `errors/403.php` and `includes/footer.php`: final look
 
 **Week 2**
-- [ ] `departments/index.php`: table of departments with user count, "Add department" form, rename form (no delete)
-- [ ] `equipment/index.php`: equipment table, status badges, highlight expired warranty, filters
+- [x] `departments/index.php`: table of departments with user count, "Add department" form, rename form (no delete)
+- [x] `equipment/index.php`: equipment table, status badges, highlight expired warranty, filters
 
 **Week 3**
-- [ ] `equipment/view.php`: detail card + table of tickets for that equipment + "Recurring issue" badge (BR15)
+- [x] `equipment/view.php`: detail card + table of tickets for that equipment + "Recurring issue" badge (BR15)
 
 **Week 4**
 - [ ] Run the full test checklist in [PAGES.md](PAGES.md) with every demo account and open an Issue for each bug found
 
 ## Lauren: Dashboard, Reports Page & Ticket Form
 **Week 1**
-- [ ] `login.php`: design the login page (card, title/logo, spacing). The login logic already works
-- [ ] Sketch (on paper or Figma) what each dashboard looks like for Employee, Technician and Admin
+- [x] `login.php`: design the login page (card, title/logo, spacing). The login logic already works
+- [x] Sketch (on paper or Figma) what each dashboard looks like for Employee, Technician and Admin
 
 **Week 2**
-- [ ] `tickets/create.php`: the "Report a Problem" form (title, description, category, priority, equipment) + INSERT. Don't send `due_at` (the trigger sets it)
+- [x] `tickets/create.php`: the "Report a Problem" form (title, description, category, priority, equipment) + INSERT. Don't send `due_at` (the trigger sets it)
 
 **Week 3**
-- [ ] `dashboard.php`: Bootstrap cards and tables for each role, using Myrson's data
-- [ ] `reports/index.php`: Bootstrap tabs with one table per report, using Myrson's data, plus a Print button
+- [x] `dashboard.php`: Bootstrap cards and tables for each role, using Myrson's data
+- [x] `reports/index.php`: Bootstrap tabs with one table per report, using Myrson's data, plus a Print button
 
 **Week 4**
-- [ ] Consistency pass across all pages (same badge colors, button styles, page titles, empty-table messages)
+- [x] Consistency pass across all pages (same badge colors, button styles, page titles, empty-table messages)
 - [ ] Take screenshots of every page for the paper's system chapter

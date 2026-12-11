@@ -187,7 +187,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($e->getCode() === '23000' || (isset($e->errorInfo[1]) && $e->errorInfo[1] === 1062)) {
                 $errors[] = 'The serial number "' . $serialNumber . '" is already registered. Each piece of equipment must have a unique serial number.';
             } else {
-                $errors[] = 'An unexpected database error occurred: ' . $e->getMessage();
+                error_log($e->getMessage());
+                $errors[] = 'An unexpected database error occurred. Please try again.';
             }
         }
     }
@@ -197,6 +198,7 @@ $pageTitle = $isEdit ? 'Edit Equipment' : 'Add Equipment';
 require __DIR__ . '/../includes/header.php';
 ?>
 
+<div class="form-page">
 <div class="row justify-content-center">
     <div class="col-lg-7 col-md-9">
         <div class="d-flex justify-content-between align-items-center mb-3">
@@ -331,6 +333,7 @@ require __DIR__ . '/../includes/header.php';
             </div>
         </div>
     </div>
+</div>
 </div>
 
 <script>

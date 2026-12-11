@@ -35,12 +35,33 @@ function has_role(string ...$roles): bool
     return $u !== null && in_array($u['role'], $roles, true);
 }
 
-/** Redirect to login if not logged in. */
+/** Redirect to login if not logged in, and ensure active status/role stay current (BR4). */
 function require_login(): void
 {
     if (!is_logged_in()) {
         redirect(BASE_URL . '/login.php');
     }
+
+    static $checked = false;
+    if ($checked) {
+        return;
+    }
+    $checked = true;
+
+    $stmt = db()->prepare('SELECT full_name, role, is_active FROM users WHERE user_id = ?');
+    $stmt->execute([(int)$_SESSION['user']['user_id']]);
+    $row = $stmt->fetch();
+
+    if (!$row || !$row['is_active']) {
+        logout();
+        session_start();
+        session_regenerate_id(true);
+        flash('danger', 'Your account is no longer active. Please contact an administrator.');
+        redirect(BASE_URL . '/login.php');
+    }
+
+    $_SESSION['user']['full_name'] = $row['full_name'];
+    $_SESSION['user']['role']      = $row['role'];
 }
 
 /** 403 if the logged-in user's role is not in $roles. */
