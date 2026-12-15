@@ -203,7 +203,15 @@ require __DIR__ . '/../includes/header.php';
                     <div class="row">
                         <div class="col-md-6 mb-3">
                             <label class="form-label" for="username">Username <span class="text-danger">*</span></label>
-                            <input class="form-control" id="username" name="username" maxlength="50" value="<?= e($user['username']) ?>" required>
+                            <input class="form-control"
+                                   id="username"
+                                   name="username"
+                                   maxlength="50"
+                                   value="<?= e($user['username']) ?>"
+                                   data-username-check-url="<?= e(BASE_URL . '/users/check_username.php') ?>"
+                                   data-exclude-id="<?= $isEdit ? (int)$id : 0 ?>"
+                                   required>
+                            <div id="usernameFeedback" class="small mt-1" aria-live="polite"></div>
                             <div class="form-text">Must be unique. Letters, numbers, dots, underscores, and hyphens.</div>
                         </div>
 

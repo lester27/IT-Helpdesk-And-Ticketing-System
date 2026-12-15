@@ -139,6 +139,16 @@ if (!function_exists('nav_active')) {
 
                 </div>
 
+                <button type="button"
+                        class="btn btn-outline-light btn-sm navbar-theme-toggle"
+                        id="themeToggle"
+                        aria-label="Switch to dark mode"
+                        aria-pressed="false"
+                        title="Switch to dark mode">
+                    <i class="bi bi-moon-stars" id="themeToggleIcon" aria-hidden="true"></i>
+                    <span class="d-lg-none ms-1" id="themeToggleLabel">Dark Mode</span>
+                </button>
+
                 <a class="btn btn-outline-light btn-sm navbar-logout"
                    href="<?= BASE_URL ?>/logout.php">
 
